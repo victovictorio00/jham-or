@@ -63,7 +63,7 @@ export function CatalogView({
         </h1>
         <p>Muebles que combinan carácter, calidez y funcionalidad.</p>
       </div>
-      <div className="catalog-bar">
+      <div className="catalog-bar" id="buscar-muebles">
         <div className="category-tabs">
           <Link href="/productos" className={!category ? "selected" : ""}>
             Todos
@@ -114,6 +114,15 @@ export function CatalogView({
           </Select>
           <button className="button small-button">Buscar</button>
         </form>
+      </div>
+      <div className="catalog-results">
+        <p>
+          {filtered.length}{" "}
+          {filtered.length === 1
+            ? "pieza para descubrir"
+            : "piezas para descubrir"}
+        </p>
+        <span>Encuentra la que va contigo</span>
       </div>
       {products.length ? (
         <div className="product-grid">

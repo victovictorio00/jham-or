@@ -1,0 +1,45 @@
+{
+  "documentedAt": "2026-11-19T20:47:17.900Z",
+  "image": "sha256:afed80fc9dcf35d160b39a7adcd05c1ab4b5cf21e305a6305f2a2be407f8be6f",
+  "unitTests": {
+    "passed": 17,
+    "files": 4
+  },
+  "browserTests": {
+    "passed": 18,
+    "image": "sha256:4e63c6d63cb1709a564b777cf7bd1dab60ba885737dfbd24fb4afc43e36cb32c"
+  },
+  "visualViews": {
+    "qa": 35,
+    "production": 35,
+    "widths": [
+      360,
+      390,
+      768,
+      1024,
+      1440
+    ]
+  },
+  "hoverChecks": {
+    "products": true,
+    "buttons": true,
+    "keyboardFocus": true,
+    "headerPreview": true,
+    "searchShortcut": true
+  },
+  "publicApiRequestsDuringBrowserChecks": 0,
+  "javascriptErrors": [],
+  "publicHttpRequests": 105,
+  "additionalPublicSqlQueries": 0,
+  "backupUTC": "20261119T203634Z",
+  "migrations": false,
+  "newAnimationDependencies": false,
+  "productionCommercialTestRecordsCreated": false,
+  "notes": "Commerce, variants, concurrency, cancellation, media and administration were tested in the isolated QA database. Production browser checks only browse public pages. Earlier thumbnail assertions were updated for the panoramic preview introduced in JF-39.",
+  "finalPresentation": {
+    "image": "sha256:afed80fc9dcf35d160b39a7adcd05c1ab4b5cf21e305a6305f2a2be407f8be6f",
+    "productionViews": 35,
+    "additionalPublicSqlQueries": 0,
+    "notes": "After the full 18-test regression, only the gap following Desde and the availability text color were polished. All 35 production views and the 105-request public SQL measurement were repeated on this final image."
+  }
+}

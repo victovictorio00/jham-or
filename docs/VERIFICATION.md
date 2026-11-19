@@ -1,3 +1,26 @@
+# Diseño más cercano y hovers — 19 de noviembre de 2026
+
+Publicada una nueva presentación de la tienda: bienvenida con acceso al catálogo y ayuda, categorías fotográficas con información clara, tarjetas de producto con precio destacado y enlace visible, guía para elegir, búsqueda desde el encabezado y pie de página con mayor contraste. Se mantienen el carrusel de imágenes, sus gestos y temporizador, seis productos en portada y veinticuatro por página del catálogo.
+
+Los hovers incorporan sombra, borde, acercamiento de fotografías y respuesta de botones. Los estados de foco y las acciones visibles permiten utilizar la tienda sin depender del mouse. Los accesos principales en móvil tienen objetivos de 44 píxeles. La preferencia de movimiento reducido desactiva las transiciones.
+
+Se corrigió el cero que aparecía delante de importes de tarjetas sin variantes por una condición JSX numérica. No se modificaron precios almacenados ni cálculos comerciales.
+
+- TypeScript y compilación de producción aprobados; **17 pruebas unitarias**, en cuatro archivos.
+- **18 pruebas de navegador aprobadas** sobre el rediseño: creación, medios, administración, variantes, carrito, compra, stock concurrente, idempotencia, cancelación, permisos y publicación.
+- **35 comprobaciones visuales en QA y otras 35 en producción**: siete rutas, cinco anchuras de 360 a 1440 píxeles, sin desbordamientos ni títulos principales duplicados. Comprobados hovers de tarjetas y botones, foco, menú y acceso a búsqueda; también encaje de la imagen editorial en móvil y tamaño de enlaces del pie.
+- Navegación comprobada con **0 peticiones API** y **0 errores JavaScript**. Las capturas finales proceden de la aplicación compilada, sin herramientas de desarrollo.
+- Tras desplegar, **105 respuestas HTML públicas: 0 consultas SQL públicas adicionales**, incluyendo ProductVariant en la medición. No se añadieron librerías de animación ni consultas para los hovers.
+- Copia de seguridad previa completada a las **20:36:34 UTC**. Aplicación y PostgreSQL saludables. No hay migraciones ni registros comerciales de prueba en producción.
+
+Después de esa regresión se ajustaron únicamente el margen junto a «Desde» y el contraste del estado de disponibilidad. Las 35 vistas de producción y las 105 respuestas públicas se comprobaron de nuevo sobre la última imagen.
+
+Imagen publicada y verificada: `sha256:afed80fc9dcf35d160b39a7adcd05c1ab4b5cf21e305a6305f2a2be407f8be6f`.
+
+Evidencias: [resumen](friendly-release-verification.json), [QA](friendly-design-qa.json), [dominio real](friendly-design-verification.json), [SQL/HTTP](performance.json), [portada de escritorio](friendly-home-desktop.png), [portada móvil](friendly-home-mobile.png), [hover de producto](friendly-product-hover.png), [verificador](../scripts/verify-friendly-design.mjs) y [JF-40](historial/JF-40-diseno-mas-cercano-y-hovers-de-la-tienda.md).
+
+Los informes siguientes describen sus respectivas entregas anteriores.
+
 # Formato panorámico y entradas al desplazarse — 7 de noviembre de 2026
 
 La portada mantiene hasta seis productos seleccionados; la colección completa mantiene veinticuatro por página, con la segunda desde el producto 25 y la tercera desde el 49. Los filtros y la ordenación preceden a la paginación. Los límites se verificaron en el código existente y no se modificaron.

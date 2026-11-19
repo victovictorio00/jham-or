@@ -55,6 +55,7 @@ Fecha de esta serie documental: **5 de noviembre de 2026**. Referencia del códi
 | JF-37 | [Carrusel automático y arrastre con el mouse](JF-37-carrusel-automatico-y-arrastre-con-el-mouse.md) | Sin botón de pausa, avance por tiempo y gestos de mouse y pantalla táctil. |
 | JF-38 | [Retirada del contador del carrusel](JF-38-retirada-del-contador-del-carrusel.md) | Elimina la numeración de posición y total de fotografías. |
 | JF-39 | [Formato panorámico y animaciones al desplazarse](JF-39-formato-panoramico-y-animaciones-al-desplazarse.md) | Marco 16:7, guía y avisos de proporción, entradas de tarjetas y límites de catálogo. |
+| JF-40 | [Diseño más cercano y hovers de la tienda](JF-40-diseno-mas-cercano-y-hovers-de-la-tienda.md) | Portada, tarjetas, acciones, búsqueda, foco y adaptación táctil. |
 
 ## Rutas de lectura sugeridas
 
@@ -66,7 +67,7 @@ Fecha de esta serie documental: **5 de noviembre de 2026**. Referencia del códi
 
 ## Cómo continuar el historial
 
-El próximo número disponible es **JF-40**. Crea `JF-40-titulo-descriptivo.md`, explica el cambio con sus motivos y evidencias y añade su fila a este índice. No renumeres los documentos existentes para insertar un tema nuevo.
+El próximo número disponible es **JF-41**. Crea `JF-41-titulo-descriptivo.md`, explica el cambio con sus motivos y evidencias y añade su fila a este índice. No renumeres los documentos existentes para insertar un tema nuevo.
 
 Una evolución posterior se documenta con otro número y un enlace al antecedente. Los datos comerciales del panel mantienen su auditoría en la aplicación; no se ha instalado un generador automático de Markdown por cada producto editado.
 

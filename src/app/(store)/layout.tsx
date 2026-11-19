@@ -1,6 +1,7 @@
 import { ScrollReveal } from "@/components/scroll-reveal";
 import localFont from "next/font/local";
 import "../storefront.css";
+import "../storefront-refresh.css";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { Header } from "@/components/shop";

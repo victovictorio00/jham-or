@@ -13,7 +13,7 @@ export function ScrollReveal() {
     const seen = new WeakSet<Element>();
     const active = new Set<Animation>();
     const selector =
-      ".product-card, .category-card, .section-heading, .home-essence > div, .design-notes > div:first-child, .design-note-list article, .page-intro";
+      ".home-welcome > div, .product-card, .category-card, .section-heading, .home-essence > div, .design-notes > div:first-child, .design-note-list article, .page-intro";
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {

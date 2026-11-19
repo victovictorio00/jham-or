@@ -8,6 +8,7 @@ import {
   ChevronDown,
   Menu,
   ShoppingBag,
+  Search,
   UserRound,
   X,
 } from "lucide-react";
@@ -196,12 +197,21 @@ export function StoreHeader({
       </nav>
       <div className="header-actions">
         <Link
+          href="/productos#buscar-muebles"
+          aria-label="Buscar muebles"
+          className="icon-button header-search"
+          onClick={close}
+        >
+          <Search size={21} />
+        </Link>
+        <Link
           href="/mi-cuenta"
           aria-label="Mi cuenta"
           className="icon-button"
           onClick={close}
         >
           <UserRound size={21} />
+          <span className="header-action-label">Mi cuenta</span>
         </Link>
         <Link
           href="/carrito"
@@ -210,6 +220,7 @@ export function StoreHeader({
           onClick={close}
         >
           <ShoppingBag size={21} />
+          <span className="header-action-label">Mi bolsa</span>
           {count > 0 && <b>{count}</b>}
         </Link>
       </div>

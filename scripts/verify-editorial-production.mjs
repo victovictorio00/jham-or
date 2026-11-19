@@ -25,7 +25,13 @@ try {
   await page.evaluate(() => document.fonts.ready);
   report.desktopEditorialLayout = await page
     .locator(".home-carousel")
-    .evaluate((el) => el.getBoundingClientRect().width >= innerWidth - 2);
+    .evaluate((el) => {
+      const box = el.getBoundingClientRect();
+      return (
+        box.width >= innerWidth * 0.9 &&
+        Math.abs(box.width / box.height - 16 / 7) < 0.02
+      );
+    });
   report.localFonts = await page
     .locator("h1")
     .evaluate((el) =>

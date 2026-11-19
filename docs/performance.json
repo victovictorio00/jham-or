@@ -1,5 +1,5 @@
 {
-  "at": "2026-11-07T07:22:47.073Z",
+  "at": "2026-11-19T20:46:20.538Z",
   "base": "https://jhamor.purprum.com",
   "notes": "Complete HTML requests from this server, including the first request of each measured URL and a never-seen search. Routes were preloaded by server startup, not by this verifier. Public SQL includes Product, ProductVariant, Category, Setting, Page and PublicationState. Private operations and SELECT 1 health checks are excluded.",
   "results": [
@@ -10,8 +10,8 @@
       "cacheStatuses": [
         "HIT"
       ],
-      "p50ms": 37.2,
-      "p95ms": 129.2
+      "p50ms": 80.5,
+      "p95ms": 228.1
     },
     {
       "path": "/productos",
@@ -20,8 +20,8 @@
       "cacheStatuses": [
         "HIT"
       ],
-      "p50ms": 25.1,
-      "p95ms": 46.7
+      "p50ms": 43.5,
+      "p95ms": 99.1
     },
     {
       "path": "/productos/sofa-olivo",
@@ -30,8 +30,8 @@
       "cacheStatuses": [
         "HIT"
       ],
-      "p50ms": 22.7,
-      "p95ms": 49.1
+      "p50ms": 35,
+      "p95ms": 250.8
     },
     {
       "path": "/nosotros",
@@ -40,8 +40,8 @@
       "cacheStatuses": [
         "HIT"
       ],
-      "p50ms": 24.1,
-      "p95ms": 72.1
+      "p50ms": 32.2,
+      "p95ms": 38.4
     },
     {
       "path": "/paginas/terminos",
@@ -50,18 +50,18 @@
       "cacheStatuses": [
         "HIT"
       ],
-      "p50ms": 20.9,
-      "p95ms": 37.3
+      "p50ms": 37.2,
+      "p95ms": 77.6
     },
     {
-      "path": "/productos?q=3c2ee891-979e-4fef-8d5c-713de85499e3",
+      "path": "/productos?q=30c17157-0ef5-4f4d-925e-0e2c63abf6f2",
       "requests": 15,
       "additionalPublicQueries": 0,
       "cacheStatuses": [
         "HIT"
       ],
-      "p50ms": 23.6,
-      "p95ms": 28.4
+      "p50ms": 36.8,
+      "p95ms": 114.5
     },
     {
       "path": "/productos?categoria=sala&orden=price-asc",
@@ -70,8 +70,8 @@
       "cacheStatuses": [
         "HIT"
       ],
-      "p50ms": 21.9,
-      "p95ms": 28.8
+      "p50ms": 36.6,
+      "p95ms": 59.6
     }
   ]
 }

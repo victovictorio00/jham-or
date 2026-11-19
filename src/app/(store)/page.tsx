@@ -3,12 +3,13 @@ import { carouselImages } from "@/lib/shared";
 import Link from "next/link";
 import Image from "next/image";
 import {
-  ArrowUpRight,
-  ArrowRight,
   Leaf,
   Armchair,
   Truck,
   HeartHandshake,
+  Layers,
+  MessageCircle,
+  PackageCheck,
 } from "lucide-react";
 import { catalog, categories, settings } from "@/lib/catalog";
 import { ProductCard } from "@/components/shop";
@@ -21,43 +22,90 @@ export default async function Home() {
   const selection = products.toSorted(
     (a, b) => Number(b.featured) - Number(a.featured),
   );
+  const descriptions: Record<string, string> = {
+    sala: "Para compartir, conversar y quedarte un rato más.",
+    comedor: "El lugar donde se comparten los buenos momentos.",
+    dormitorio: "Tu rincón para desconectar y sentirte en casa.",
+  };
   return (
     <>
       <HomeCarousel images={carouselImages(s)} />
+      <section className="section home-welcome">
+        <div>
+          <p className="eyebrow">ESPACIOS QUE SE SIENTEN TUYOS</p>
+          <h1>
+            Tu casa, <em>un poco más tú.</em>
+          </h1>
+        </div>
+        <div className="welcome-actions">
+          <p>
+            Encuentra esa pieza que encaja con tu espacio, con tu estilo y con
+            tu día a día.
+          </p>
+          <div>
+            <Link href="/productos" className="button">
+              Explorar muebles
+            </Link>
+            <Link href="/contacto" className="welcome-help">
+              ¿Te ayudamos a elegir?
+            </Link>
+          </div>
+        </div>
+      </section>
       <div className="value-strip">
-        <span>
-          <Leaf size={18} />
-          Materiales que perduran
-        </span>
-        <span>
-          <Armchair size={18} />
-          Diseño para la vida real
-        </span>
-        <span>
-          <Truck size={18} />
-          Entregas coordinadas
-        </span>
-        <span>
-          <HeartHandshake size={18} />
-          Atención cercana
-        </span>
+        <div>
+          <span className="service-icon">
+            <Leaf size={22} />
+          </span>
+          <div>
+            <strong>Materiales con carácter</strong>
+            <span>Conoce los detalles de cada pieza</span>
+          </div>
+        </div>
+        <div>
+          <span className="service-icon">
+            <Armchair size={22} />
+          </span>
+          <div>
+            <strong>Un estilo muy tuyo</strong>
+            <span>Explora muebles para cada espacio</span>
+          </div>
+        </div>
+        <div>
+          <span className="service-icon">
+            <Truck size={22} />
+          </span>
+          <div>
+            <strong>Entrega coordinada</strong>
+            <span>Acordamos contigo cada detalle</span>
+          </div>
+        </div>
+        <div>
+          <span className="service-icon">
+            <HeartHandshake size={22} />
+          </span>
+          <div>
+            <strong>Personas que te acompañan</strong>
+            <span>Estamos aquí para orientarte</span>
+          </div>
+        </div>
       </div>
-      <section className="section spaces-section">
+      <section className="section spaces-section" id="espacios">
         <div className="section-heading">
           <div>
-            <p className="eyebrow">01 / UNIVERSOS JHAM-OR</p>
-            <h1>
-              Una nueva mirada
-              <br />a tu <em>espacio.</em>
-            </h1>
+            <p className="eyebrow">ENCUENTRA TU LUGAR</p>
+            <h2>
+              Cada espacio tiene <em>su historia.</em>
+            </h2>
           </div>
           <p>
-            Encuentra el equilibrio entre lo que amas
-            <br />y la forma en que vives.
+            Empieza por ese rincón
+            <br />
+            que quieres hacer más tuyo.
           </p>
         </div>
         <div className="category-grid">
-          {cats.slice(0, 3).map((cat, i) => (
+          {cats.slice(0, 3).map((cat) => (
             <Link
               href={`/productos?categoria=${cat.slug}`}
               className="category-card"
@@ -69,16 +117,19 @@ export default async function Home() {
                   src={cat.image || "/images/room.webp"}
                   alt={`Muebles de ${cat.name.toLowerCase()}`}
                   fill
-                  sizes="(max-width:600px) 88vw, (max-width:850px) 45vw, 30vw"
+                  sizes="(max-width:600px) 92vw, (max-width:850px) 45vw, 30vw"
                 />
-                <span className="category-index">0{i + 1}</span>
               </div>
               <div className="category-title">
-                <small>EL PLACER DE ESTAR</small>
-                <h3>
-                  {cat.name}
-                  <ArrowUpRight size={24} />
-                </h3>
+                <small>EXPLORA LA COLECCIÓN</small>
+                <h3>{cat.name}</h3>
+                <p>
+                  {descriptions[cat.slug] ||
+                    `Descubre piezas para dar vida a tu espacio.`}
+                </p>
+                <span className="category-explore">
+                  Descubrir {cat.name.toLowerCase()}
+                </span>
               </div>
             </Link>
           ))}
@@ -87,15 +138,15 @@ export default async function Home() {
       <section className="section collection-section">
         <div className="section-heading">
           <div>
-            <p className="eyebrow">02 / PIEZAS SELECCIONADAS</p>
+            <p className="eyebrow">PIEZAS QUE DAN GUSTO ENCONTRAR</p>
             <h2>
-              El detalle hace
+              Pequeños cambios.
               <br />
-              la <em>diferencia.</em>
+              <em>Otra forma de habitar.</em>
             </h2>
           </div>
-          <Link href="/productos" className="text-link">
-            Ver toda la colección <ArrowUpRight size={18} />
+          <Link href="/productos" className="button outline">
+            Ver toda la colección
           </Link>
         </div>
         <div className="product-grid">
@@ -103,77 +154,100 @@ export default async function Home() {
             <ProductCard key={p.id} product={p} />
           ))}
         </div>
+        <div className="collection-bottom">
+          <span>Tu próxima pieza puede estar aquí.</span>
+          <Link href="/productos" className="text-link">
+            Seguir explorando
+          </Link>
+        </div>
       </section>
       <section className="essence home-essence">
         <div className="essence-photo">
           <Image
             src="/images/room.webp"
-            alt="Un espacio sereno con materiales naturales y muebles de madera"
+            alt="Un hogar con luz natural, texturas cálidas y muebles de madera"
             fill
-            sizes="(max-width:850px) 100vw, 50vw"
+            sizes="(max-width:850px) 92vw, 48vw"
           />
-          <span className="photo-credit">TEXTURAS, LUZ Y EQUILIBRIO</span>
+          <div className="essence-photo-note">
+            <Leaf size={20} />
+            <span>Texturas que invitan a quedarse</span>
+          </div>
         </div>
         <div className="essence-copy">
-          <p className="eyebrow">03 / NUESTRA ESENCIA</p>
-          <span className="essence-monogram" aria-hidden="true">
-            J.
-          </span>
+          <p className="eyebrow">MÁS QUE AMOBLAR</p>
           <h2>
-            Lo extraordinario
+            Nos gustan las casas
             <br />
-            está en lo <em>cotidiano.</em>
+            que <em>se viven.</em>
           </h2>
           <p>{s.about}</p>
-          <Link className="text-link" href="/nosotros">
-            La filosofía Jham-or <ArrowRight size={18} />
+          <p className="essence-friendly">
+            Las sobremesas largas, tu rincón de lectura, un lugar para empezar
+            algo nuevo. Pensamos en todo lo que pasa alrededor de un mueble.
+          </p>
+          <Link className="button outline" href="/nosotros">
+            Conoce Jham-or
           </Link>
-          <div className="signature">
-            Hecho para habitar. Pensado para durar.
-          </div>
         </div>
       </section>
       <section
         className="section design-notes"
-        aria-label="Nuestra forma de entender el diseño"
+        aria-label="Te acompañamos a elegir"
       >
         <div>
-          <p className="eyebrow">DISEÑO CON INTENCIÓN</p>
+          <p className="eyebrow">DE LA IDEA A TU HOGAR</p>
           <h2>
-            La elegancia
+            Elegir puede ser
             <br />
-            que se <em>siente.</em>
+            <em>mucho más sencillo.</em>
           </h2>
-          <Link href="/productos" className="text-link">
-            Encuentra tu pieza <ArrowUpRight size={18} />
+          <p>
+            No tienes que tenerlo todo claro. Empieza por lo que te gusta;
+            nosotros te acompañamos con los detalles.
+          </p>
+          <Link href="/contacto" className="button">
+            <MessageCircle size={18} />
+            Conversemos
           </Link>
         </div>
         <div className="design-note-list">
-          {[
-            [
-              "01",
-              "Formas en equilibrio",
-              "Líneas serenas y proporciones que conviven con tu forma de habitar.",
-            ],
-            [
-              "02",
-              "Texturas con carácter",
-              "La calidez de la madera, los tejidos y los detalles que dan vida a cada ambiente.",
-            ],
-            [
-              "03",
-              "Una elección personal",
-              "Te acompañamos a elegir medidas y acabados para encontrar tu lugar.",
-            ],
-          ].map(([number, title, text]) => (
-            <article key={number}>
-              <span>{number}</span>
-              <div>
-                <h3>{title}</h3>
-                <p>{text}</p>
-              </div>
-            </article>
-          ))}
+          <article>
+            <span className="guide-icon">
+              <Armchair size={25} />
+            </span>
+            <div>
+              <h3>Encuentra tu pieza</h3>
+              <p>
+                Recorre las colecciones, revisa las medidas e imagina cómo se
+                vería en tu espacio.
+              </p>
+            </div>
+          </article>
+          <article>
+            <span className="guide-icon">
+              <Layers size={25} />
+            </span>
+            <div>
+              <h3>Hazla parte de tu estilo</h3>
+              <p>
+                Revisa los acabados y variantes disponibles, con sus
+                fotografías, precios y existencias.
+              </p>
+            </div>
+          </article>
+          <article>
+            <span className="guide-icon">
+              <PackageCheck size={25} />
+            </span>
+            <div>
+              <h3>Nos encargamos de coordinar</h3>
+              <p>
+                Elige tu mueble, crea tu cuenta y sigue tu pedido. Te
+                acompañamos hasta la entrega.
+              </p>
+            </div>
+          </article>
         </div>
       </section>
     </>

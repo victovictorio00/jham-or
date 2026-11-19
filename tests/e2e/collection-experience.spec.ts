@@ -110,7 +110,9 @@ test("carousel, category quick access, independent variants and spacious account
     await page
       .getByRole("button", { name: "Guardar cambios", exact: true })
       .click();
-    await expect(page.getByRole("status")).toContainText("Cambios guardados");
+    await expect(
+      page.getByRole("status").filter({ hasText: "Cambios guardados" }),
+    ).toBeVisible();
     await page.goto("/");
     await expect(page.locator(".carousel-slide")).toHaveCount(3);
     await expect(page.locator(".carousel-slide.is-active")).toHaveAttribute(

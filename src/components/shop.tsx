@@ -165,9 +165,7 @@ export function ProductCard({
             ) : p.madeToOrder ? (
               <span className="badge">Hecho para ti</span>
             ) : null)}
-          <span className="product-arrow">
-            <ArrowUpRight size={22} />
-          </span>
+          <span className="product-open">Ver de cerca</span>
         </Link>
         {variants.length > 0 && (
           <div
@@ -198,18 +196,44 @@ export function ProductCard({
           </div>
         )}
       </div>
-      <div className="product-meta">
-        {p.category.name}
-        <span>{variant?.name || p.material}</span>
+      <div className="product-card-copy">
+        <div className="product-meta">
+          {p.category.name}
+          <span>{variant?.name || p.material}</span>
+        </div>
+        <Link href={href} prefetch={false}>
+          <h3>{p.name}</h3>
+        </Link>
+        <div className="product-card-bottom">
+          <p className="product-price">
+            {variants.length > 0 && !variant && <span>Desde </span>}
+            {money(variant?.price ?? lowestPrice(p))}
+            {!variants.length && p.salePrice && <del>{money(p.price)}</del>}
+          </p>
+          <Link
+            href={href}
+            prefetch={false}
+            className="product-details-link"
+            aria-label={`Ver detalles de ${p.name}`}
+          >
+            Ver pieza
+          </Link>
+        </div>
+        <p className="product-availability">
+          {(variant ? variant.stock : p.stock) > 0
+            ? "Disponible"
+            : !variants.length && p.madeToOrder
+              ? "Se prepara para ti"
+              : "Agotado"}
+          {variants.length > 0 && (
+            <span>
+              {" "}
+              · {variants.length}{" "}
+              {variants.length === 1 ? "variante" : "variantes"}
+            </span>
+          )}
+        </p>
       </div>
-      <Link href={href} prefetch={false}>
-        <h3>{p.name}</h3>
-      </Link>
-      <p className="product-price">
-        {variants.length && !variant && <span>Desde </span>}
-        {money(variant?.price ?? lowestPrice(p))}
-        {!variants.length && p.salePrice && <del>{money(p.price)}</del>}
-      </p>
     </article>
   );
 }

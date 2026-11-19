@@ -124,7 +124,7 @@ test("sidebar collapses, keeps icon navigation, persists and works on mobile", a
   ).toBeGreaterThan(200);
 });
 
-test("cover preview uses a thumbnail without API calls and refresh keeps unsaved text", async ({
+test("panoramic preview uses an optimized full image without API calls and refresh keeps unsaved text", async ({
   page,
   playwright,
 }) => {
@@ -162,7 +162,21 @@ test("cover preview uses a thumbnail without API calls and refresh keeps unsaved
   });
   await chooseOption(page, "Añadir imagen a carrusel de portada", image.url);
   const preview = carousel.locator(".image-list-grid li").last().locator("img");
-  await expect(preview).toHaveAttribute("src", image.thumbnailUrl);
+  await expect
+    .poll(async () => {
+      const source = await preview.evaluate(
+        (img: HTMLImageElement) => img.currentSrc,
+      );
+      return source ? new URL(source).searchParams.get("url") : null;
+    })
+    .toBe(image.url);
+  const previewSource = new URL(
+    await preview.evaluate((img: HTMLImageElement) => img.currentSrc),
+  );
+  expect(Number(previewSource.searchParams.get("w"))).toBeLessThanOrEqual(640);
+  expect(await preview.evaluate((img) => getComputedStyle(img).objectFit)).toBe(
+    "contain",
+  );
   await expect
     .poll(() =>
       preview.evaluate(
