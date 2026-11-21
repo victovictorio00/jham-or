@@ -1,0 +1,69 @@
+{
+  "documentedAt": "2026-11-21T23:53:00.309672+00:00",
+  "image": "sha256:74a2f95aed99f856b26607b63f1c2b066792a9475ebb859c4ac61790c80916e5",
+  "unitTests": {
+    "passed": 17,
+    "files": 4
+  },
+  "browserTests": {
+    "passed": 19
+  },
+  "adminViews": {
+    "qa": 48,
+    "production": 48,
+    "widths": [
+      360,
+      390,
+      768,
+      1440
+    ]
+  },
+  "imageManagement": {
+    "obsoleteVariantGalleryDeletion": "passed in QA",
+    "activeReferencesProtected": "passed in QA",
+    "historicalOrdersProtected": "passed in QA",
+    "concurrentAssignmentAndDeletion": "passed in QA",
+    "visualGalleryRemoval": "passed in QA",
+    "usageEndpointAuthentication": "passed in QA",
+    "onDemandUsageLookup": true,
+    "individualSelectionClearAndRequiredValidation": "passed in QA"
+  },
+  "bagCounter": {
+    "cases": 20,
+    "quantities": [
+      0,
+      1,
+      12,
+      600
+    ],
+    "widths": [
+      360,
+      390,
+      768,
+      1024,
+      1440
+    ],
+    "javascriptErrors": [],
+    "apiRequests": 0
+  },
+  "adminPerformance": {
+    "routes": 7,
+    "repeatQueries": 1,
+    "notes": "A session/permissions query on each repeated page request; the cached section data is reused."
+  },
+  "publicPerformance": {
+    "requests": 105,
+    "additionalPublicQueries": 0,
+    "currentSitemapSelection": true
+  },
+  "compatibility": {
+    "imageSelectionApiRequests": 0,
+    "libraryRefreshApiRequests": 1,
+    "javascriptErrors": []
+  },
+  "backupUTC": "20261121T232956Z",
+  "migrations": false,
+  "productionCommercialTestRecordsCreated": false,
+  "productionImagesDeletedByVerifier": false,
+  "productionScreenshotsWithPrivateData": false
+}

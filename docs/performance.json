@@ -1,7 +1,7 @@
 {
-  "at": "2026-11-19T20:46:20.538Z",
+  "at": "2026-11-21T23:52:50.230Z",
   "base": "https://jhamor.purprum.com",
-  "notes": "Complete HTML requests from this server, including the first request of each measured URL and a never-seen search. Routes were preloaded by server startup, not by this verifier. Public SQL includes Product, ProductVariant, Category, Setting, Page and PublicationState. Private operations and SELECT 1 health checks are excluded.",
+  "notes": "Complete HTML requests from this server, including the first request of each measured URL and a never-seen search. Routes were preloaded by server startup, not by this verifier. Public SQL includes Product, ProductVariant, Category, Setting, Page and PublicationState. Private operations and SELECT 1 health checks are excluded. Product and information-page samples are selected from the current public sitemap, with catalog/contact fallbacks when none exist; no demo slug is assumed.",
   "results": [
     {
       "path": "/",
@@ -10,8 +10,8 @@
       "cacheStatuses": [
         "HIT"
       ],
-      "p50ms": 80.5,
-      "p95ms": 228.1
+      "p50ms": 53.4,
+      "p95ms": 68.8
     },
     {
       "path": "/productos",
@@ -20,18 +20,18 @@
       "cacheStatuses": [
         "HIT"
       ],
-      "p50ms": 43.5,
-      "p95ms": 99.1
+      "p50ms": 35.1,
+      "p95ms": 62.4
     },
     {
-      "path": "/productos/sofa-olivo",
+      "path": "/productos/jaula-de-casa",
       "requests": 15,
       "additionalPublicQueries": 0,
       "cacheStatuses": [
         "HIT"
       ],
-      "p50ms": 35,
-      "p95ms": 250.8
+      "p50ms": 33.6,
+      "p95ms": 40
     },
     {
       "path": "/nosotros",
@@ -40,28 +40,28 @@
       "cacheStatuses": [
         "HIT"
       ],
-      "p50ms": 32.2,
-      "p95ms": 38.4
+      "p50ms": 32.5,
+      "p95ms": 36.7
     },
     {
-      "path": "/paginas/terminos",
+      "path": "/paginas/envios",
       "requests": 15,
       "additionalPublicQueries": 0,
       "cacheStatuses": [
         "HIT"
       ],
-      "p50ms": 37.2,
-      "p95ms": 77.6
+      "p50ms": 32.6,
+      "p95ms": 38.8
     },
     {
-      "path": "/productos?q=30c17157-0ef5-4f4d-925e-0e2c63abf6f2",
+      "path": "/productos?q=56f9dd5a-6c25-4a21-9ebf-c14f98b0626a",
       "requests": 15,
       "additionalPublicQueries": 0,
       "cacheStatuses": [
         "HIT"
       ],
-      "p50ms": 36.8,
-      "p95ms": 114.5
+      "p50ms": 33.5,
+      "p95ms": 40.7
     },
     {
       "path": "/productos?categoria=sala&orden=price-asc",
@@ -70,8 +70,8 @@
       "cacheStatuses": [
         "HIT"
       ],
-      "p50ms": 36.6,
-      "p95ms": 59.6
+      "p50ms": 34.1,
+      "p95ms": 251.9
     }
   ]
 }

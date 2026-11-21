@@ -219,9 +219,11 @@ export function StoreHeader({
           aria-label={`Bolsa, ${count} productos`}
           onClick={close}
         >
-          <ShoppingBag size={21} />
+          <span className="cart-symbol" aria-hidden="true">
+            <ShoppingBag size={21} />
+            {count > 0 && <b>{count}</b>}
+          </span>
           <span className="header-action-label">Mi bolsa</span>
-          {count > 0 && <b>{count}</b>}
         </Link>
       </div>
     </header>

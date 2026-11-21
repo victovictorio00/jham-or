@@ -165,8 +165,38 @@
   font-size: 13px;
   white-space: nowrap;
 }
-.storefront .cart-icon b {
+.storefront .header-actions .cart-icon {
+  gap: 12px;
+}
+.storefront .cart-symbol {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 21px;
+  width: 21px;
+  height: 21px;
+}
+.storefront .cart-symbol b {
+  position: absolute;
+  top: -7px;
+  right: -8px;
+  display: grid;
+  place-items: center;
+  min-width: 20px;
+  width: auto;
+  height: 20px;
+  padding: 0 4px;
+  border: 2px solid var(--paper);
+  border-radius: 999px;
   background: #284b3d;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  text-align: center;
+  white-space: nowrap;
+  pointer-events: none;
 }
 .storefront .nav-preview-panel {
   background: #fffefb;

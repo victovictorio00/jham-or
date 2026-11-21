@@ -44,6 +44,7 @@ export const productSchema = z.preprocess(
       salePrice: null,
       stock: p.variants.reduce((sum, v) => sum + (Number(v?.stock) || 0), 0),
       image: p.variants[0]?.image,
+      gallery: [],
       finishes: [],
       madeToOrder: false,
     };

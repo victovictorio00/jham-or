@@ -202,7 +202,21 @@ export default async function AdminSection({
           )}
         </div>
       </div>
-      {section === "media" && <MediaUpload />}
+      {section === "media" && (
+        <>
+          <div className="media-library-guide">
+            <strong>
+              Organiza tus fotografías sin perder de vista dónde aparecen.
+            </strong>
+            <p>
+              Para quitar una foto de un producto o del carrusel, edita su
+              selección y guarda. Para borrar el archivo, usa Eliminar; si sigue
+              en uso podrás abrir sus referencias.
+            </p>
+          </div>
+          <MediaUpload />
+        </>
+      )}
       <form className="admin-filters">
         <input
           name="q"

@@ -20,7 +20,7 @@ Los desplegables tienen un diseño propio. En listas largas puedes buscar por no
 
 Muebles → Añadir mueble permite definir nombre, enlace, SKU, categoría, descripción, precio, oferta, imágenes, material, medidas, acabados y plazo. Los precios se escriben en soles; el servidor conserva céntimos enteros. Las ofertas deben ser menores al precio normal.
 
-Una línea por acabado; el comprador escoge uno. La galería admite hasta diez imágenes. Las categorías ocultas retiran sus muebles de la tienda. Archivar conserva los registros históricos. El modo Fabricación a pedido evita descontar existencias; para stock controlado, la compra descuenta unidades dentro de una transacción.
+Una línea por acabado; el comprador escoge uno. La galería admite hasta diez imágenes y se edita con miniaturas, flechas para ordenar y papelera para quitar cada foto. Guarda el mueble para aplicar la selección. Las categorías ocultas retiran sus muebles de la tienda. Archivar conserva los registros históricos. El modo Fabricación a pedido evita descontar existencias; para stock controlado, la compra descuenta unidades dentro de una transacción.
 
 ## Pedidos
 
@@ -69,3 +69,16 @@ Usa una composición horizontal de **1920 × 840 px (16:7)** para llenar el carr
 En Diseño y tienda, cada vista previa utiliza ese mismo marco. Si la proporción se aleja de la recomendada aparece un aviso bajo la fotografía. Las imágenes anteriores siguen siendo válidas; para evitar márgenes prepara una versión panorámica y sustitúyela en la selección.
 
 La portada muestra hasta seis productos seleccionados; la colección completa muestra veinticuatro por página. Los filtros se aplican antes de paginar. Las tarjetas aparecen al entrar en pantalla, con movimiento desactivado cuando el visitante solicita movimiento reducido en su sistema.
+
+
+## Quitar selecciones y eliminar archivos
+
+En muebles, categorías y diseño puedes quitar una fotografía de la selección. La galería general ahora usa miniaturas, igual que las variantes y el carrusel. Quita la foto con la papelera y guarda. Una imagen principal obligatoria necesita un reemplazo; quitarla del borrador no borra el archivo original.
+
+En Imágenes, **Dónde se usa** muestra las referencias de una foto y permite abrir los productos, variantes, categorías, configuración o páginas correspondientes. La información se carga al pedirla. Usa **Volver a comprobar** si has editado otra pestaña.
+
+**Eliminar** retira el archivo de biblioteca cuando ya no está en uso. Si está vinculado, el panel te indica dónde reemplazarlo o quitarlo. Las fotos de pedidos anteriores deben conservarse. Una galería general antigua que quedó oculta al activar variantes ya no bloquea por sí sola el borrado: se limpia al eliminar esa fotografía. No se borra automáticamente ninguna imagen al actualizar la aplicación.
+
+Las imágenes marcadas como Muestra pertenecen a los recursos de la aplicación. Puedes sustituirlas o quitarlas de una selección; no son archivos subidos individuales para borrar desde la biblioteca.
+
+El panel incorpora una barra de sección, tarjetas de resumen y accesos más claros. El menú continúa funcionando contraído por iconos y en móvil. Dentro del editor de muebles puedes saltar a información, fotografías o inventario sin perder el borrador.

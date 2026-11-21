@@ -1,3 +1,12 @@
+import {
+  ClipboardList,
+  Wallet,
+  Armchair,
+  Users,
+  ImagePlus,
+  FileText,
+  Ticket,
+} from "lucide-react";
 import Link from "next/link";
 import { adminOverview } from "@/lib/admin-data";
 import { adminPage } from "@/lib/auth";
@@ -11,8 +20,8 @@ export default async function Dashboard() {
       <div className="admin-title">
         <div>
           <p className="eyebrow">VISTA GENERAL</p>
-          <h1>Todo en su lugar.</h1>
-          <p>Pedidos, catálogo y las próximas tareas de tu tienda.</p>
+          <h1>Resumen de tu tienda</h1>
+          <p>Tu actividad, tus pedidos y las tareas que merecen atención.</p>
         </div>
         <Link
           prefetch={false}
@@ -28,28 +37,48 @@ export default async function Dashboard() {
           href="/admin/pedidos?estado=PENDING"
           className="stat"
         >
-          <span>Pedidos pendientes</span>
+          <span className="stat-heading">
+            <span className="stat-icon">
+              <ClipboardList size={21} />
+            </span>
+            Pedidos pendientes
+          </span>
           <strong>{pending}</strong>
-          <small>Revisar y confirmar →</small>
+          <small>Revisar pedidos</small>
         </Link>
         <div className="stat">
-          <span>Ingresos registrados</span>
+          <span className="stat-heading">
+            <span className="stat-icon">
+              <Wallet size={21} />
+            </span>
+            Ingresos registrados
+          </span>
           <strong>{money(revenue)}</strong>
           <small>Pedidos marcados como pagados, sin cancelados</small>
         </div>
         <Link prefetch={false} href="/admin/productos" className="stat">
-          <span>Muebles en catálogo</span>
+          <span className="stat-heading">
+            <span className="stat-icon">
+              <Armchair size={21} />
+            </span>
+            Muebles en catálogo
+          </span>
           <strong>{products}</strong>
-          <small>Gestionar colección →</small>
+          <small>Gestionar colección</small>
         </Link>
         <Link prefetch={false} href="/admin/clientes" className="stat">
-          <span>Clientes</span>
+          <span className="stat-heading">
+            <span className="stat-icon">
+              <Users size={21} />
+            </span>
+            Clientes
+          </span>
           <strong>{customers}</strong>
-          <small>Cuentas registradas →</small>
+          <small>Cuentas registradas</small>
         </Link>
       </div>
       <div className="dashboard-grid">
-        <section className="panel">
+        <section className="panel dashboard-orders">
           <div className="section-heading">
             <h2>Pedidos recientes</h2>
             <Link
@@ -57,12 +86,12 @@ export default async function Dashboard() {
               href="/admin/pedidos"
               className="text-link small"
             >
-              Ver todos →
+              Ver todos
             </Link>
           </div>
           {orders.length ? (
             <div className="table-wrap">
-              <table>
+              <table aria-label="Pedidos recientes">
                 <thead>
                   <tr>
                     <th>Pedido</th>
@@ -74,7 +103,7 @@ export default async function Dashboard() {
                 <tbody>
                   {orders.map((o) => (
                     <tr key={o.id}>
-                      <td>
+                      <td data-label="Pedido">
                         <Link
                           prefetch={false}
                           href={`/admin/pedidos?edit=${o.id}`}
@@ -82,13 +111,13 @@ export default async function Dashboard() {
                           JO-{String(o.number).padStart(5, "0")}
                         </Link>
                       </td>
-                      <td>{o.customerName}</td>
-                      <td>
+                      <td data-label="Cliente">{o.customerName}</td>
+                      <td data-label="Estado">
                         <span className={`status ${o.status.toLowerCase()}`}>
                           {statuses[o.status]}
                         </span>
                       </td>
-                      <td>{money(o.total)}</td>
+                      <td data-label="Total">{money(o.total)}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -116,30 +145,49 @@ export default async function Dashboard() {
             <p className="muted">No hay muebles con stock bajo.</p>
           )}
           <hr />
-          <h3>Prepara tu tienda</h3>
+          <h3>Información de tu tienda</h3>
           <p className="muted small">
-            El catálogo inicial contiene muebles de muestra. Revisa fotos,
-            precios, cobertura de envío y contacto antes de anunciar la
-            apertura.
+            Mantén actualizadas la portada, las fotografías, los datos de
+            contacto y la cobertura de envío.
           </p>
           <Link
             prefetch={false}
             className="text-link"
             href="/admin/configuracion"
           >
-            Completar información →
+            Revisar configuración
           </Link>
         </section>
       </div>
       <section className="quick-links">
         <Link prefetch={false} href="/admin/media">
-          Subir fotografías ↗
+          <span className="quick-action-icon">
+            <ImagePlus size={24} />
+          </span>
+          <span>
+            <strong>Biblioteca de fotografías</strong>
+            <small>Sube, organiza y revisa dónde se usa cada imagen.</small>
+          </span>
         </Link>
         <Link prefetch={false} href="/admin/paginas">
-          Revisar políticas ↗
+          <span className="quick-action-icon">
+            <FileText size={24} />
+          </span>
+          <span>
+            <strong>Páginas de la tienda</strong>
+            <small>
+              Actualiza tus políticas y la información para clientes.
+            </small>
+          </span>
         </Link>
         <Link prefetch={false} href="/admin/cupones">
-          Crear un cupón ↗
+          <span className="quick-action-icon">
+            <Ticket size={24} />
+          </span>
+          <span>
+            <strong>Descuentos y cupones</strong>
+            <small>Gestiona tus promociones en un solo lugar.</small>
+          </span>
         </Link>
       </section>
     </>

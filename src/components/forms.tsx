@@ -11,6 +11,7 @@ export class RequestError extends Error {
   constructor(
     message: string,
     public fieldErrors: Record<string, string> = {},
+    public status?: number,
   ) {
     super(message);
   }
@@ -39,6 +40,7 @@ export async function request(url: string, method: string, body?: unknown) {
         data.error ||
         "No se pudo completar la solicitud.",
       data.fieldErrors || {},
+      res.status,
     );
   return data;
 }

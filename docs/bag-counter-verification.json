@@ -1,0 +1,699 @@
+{
+  "at": "2026-11-21T23:52:28.515Z",
+  "base": "https://jhamor.purprum.com",
+  "cases": [
+    {
+      "width": 1440,
+      "count": 0,
+      "hiddenWhenEmpty": true,
+      "noOverflow": true
+    },
+    {
+      "width": 1440,
+      "count": 1,
+      "hiddenWhenEmpty": true,
+      "noOverflow": true,
+      "text": "1",
+      "anchoredToIcon": true,
+      "centeredText": true,
+      "insideButton": true,
+      "noLabelOverlap": true,
+      "roundedPill": "999px",
+      "button": {
+        "x": 1279.40625,
+        "y": 23.5,
+        "right": 1382.40625,
+        "bottom": 65.5,
+        "width": 103,
+        "height": 42
+      },
+      "badge": {
+        "x": 1298.40625,
+        "y": 27,
+        "right": 1318.40625,
+        "bottom": 47,
+        "width": 20,
+        "height": 20
+      },
+      "icon": {
+        "x": 1289.40625,
+        "y": 34,
+        "right": 1310.40625,
+        "bottom": 55,
+        "width": 21,
+        "height": 21
+      },
+      "label": {
+        "x": 1322.40625,
+        "y": 33.78125,
+        "right": 1372.40625,
+        "bottom": 55.21875,
+        "width": 50,
+        "height": 21.4375
+      }
+    },
+    {
+      "width": 1440,
+      "count": 12,
+      "hiddenWhenEmpty": true,
+      "noOverflow": true,
+      "text": "12",
+      "anchoredToIcon": true,
+      "centeredText": true,
+      "insideButton": true,
+      "noLabelOverlap": true,
+      "roundedPill": "999px",
+      "button": {
+        "x": 1279.40625,
+        "y": 23.5,
+        "right": 1382.40625,
+        "bottom": 65.5,
+        "width": 103,
+        "height": 42
+      },
+      "badge": {
+        "x": 1292.40625,
+        "y": 27,
+        "right": 1318.40625,
+        "bottom": 47,
+        "width": 26,
+        "height": 20
+      },
+      "icon": {
+        "x": 1289.40625,
+        "y": 34,
+        "right": 1310.40625,
+        "bottom": 55,
+        "width": 21,
+        "height": 21
+      },
+      "label": {
+        "x": 1322.40625,
+        "y": 33.78125,
+        "right": 1372.40625,
+        "bottom": 55.21875,
+        "width": 50,
+        "height": 21.4375
+      }
+    },
+    {
+      "width": 1440,
+      "count": 600,
+      "hiddenWhenEmpty": true,
+      "noOverflow": true,
+      "text": "600",
+      "anchoredToIcon": true,
+      "centeredText": true,
+      "insideButton": true,
+      "noLabelOverlap": true,
+      "roundedPill": "999px",
+      "button": {
+        "x": 1279.40625,
+        "y": 23.5,
+        "right": 1382.40625,
+        "bottom": 65.5,
+        "width": 103,
+        "height": 42
+      },
+      "badge": {
+        "x": 1285.40625,
+        "y": 27,
+        "right": 1318.40625,
+        "bottom": 47,
+        "width": 33,
+        "height": 20
+      },
+      "icon": {
+        "x": 1289.40625,
+        "y": 34,
+        "right": 1310.40625,
+        "bottom": 55,
+        "width": 21,
+        "height": 21
+      },
+      "label": {
+        "x": 1322.40625,
+        "y": 33.78125,
+        "right": 1372.40625,
+        "bottom": 55.21875,
+        "width": 50,
+        "height": 21.4375
+      }
+    },
+    {
+      "width": 1024,
+      "count": 0,
+      "hiddenWhenEmpty": true,
+      "noOverflow": true
+    },
+    {
+      "width": 1024,
+      "count": 1,
+      "hiddenWhenEmpty": true,
+      "noOverflow": true,
+      "text": "1",
+      "anchoredToIcon": true,
+      "centeredText": true,
+      "insideButton": true,
+      "noLabelOverlap": true,
+      "roundedPill": "999px",
+      "button": {
+        "x": 941.046875,
+        "y": 23.5,
+        "right": 983.046875,
+        "bottom": 65.5,
+        "width": 42,
+        "height": 42
+      },
+      "badge": {
+        "x": 960.546875,
+        "y": 27,
+        "right": 980.546875,
+        "bottom": 47,
+        "width": 20,
+        "height": 20
+      },
+      "icon": {
+        "x": 951.546875,
+        "y": 34,
+        "right": 972.546875,
+        "bottom": 55,
+        "width": 21,
+        "height": 21
+      },
+      "label": {
+        "x": 0,
+        "y": 0,
+        "right": 0,
+        "bottom": 0,
+        "width": 0,
+        "height": 0
+      }
+    },
+    {
+      "width": 1024,
+      "count": 12,
+      "hiddenWhenEmpty": true,
+      "noOverflow": true,
+      "text": "12",
+      "anchoredToIcon": true,
+      "centeredText": true,
+      "insideButton": true,
+      "noLabelOverlap": true,
+      "roundedPill": "999px",
+      "button": {
+        "x": 941.046875,
+        "y": 23.5,
+        "right": 983.046875,
+        "bottom": 65.5,
+        "width": 42,
+        "height": 42
+      },
+      "badge": {
+        "x": 954.546875,
+        "y": 27,
+        "right": 980.546875,
+        "bottom": 47,
+        "width": 26,
+        "height": 20
+      },
+      "icon": {
+        "x": 951.546875,
+        "y": 34,
+        "right": 972.546875,
+        "bottom": 55,
+        "width": 21,
+        "height": 21
+      },
+      "label": {
+        "x": 0,
+        "y": 0,
+        "right": 0,
+        "bottom": 0,
+        "width": 0,
+        "height": 0
+      }
+    },
+    {
+      "width": 1024,
+      "count": 600,
+      "hiddenWhenEmpty": true,
+      "noOverflow": true,
+      "text": "600",
+      "anchoredToIcon": true,
+      "centeredText": true,
+      "insideButton": true,
+      "noLabelOverlap": true,
+      "roundedPill": "999px",
+      "button": {
+        "x": 941.046875,
+        "y": 23.5,
+        "right": 983.046875,
+        "bottom": 65.5,
+        "width": 42,
+        "height": 42
+      },
+      "badge": {
+        "x": 947.546875,
+        "y": 27,
+        "right": 980.546875,
+        "bottom": 47,
+        "width": 33,
+        "height": 20
+      },
+      "icon": {
+        "x": 951.546875,
+        "y": 34,
+        "right": 972.546875,
+        "bottom": 55,
+        "width": 21,
+        "height": 21
+      },
+      "label": {
+        "x": 0,
+        "y": 0,
+        "right": 0,
+        "bottom": 0,
+        "width": 0,
+        "height": 0
+      }
+    },
+    {
+      "width": 768,
+      "count": 0,
+      "hiddenWhenEmpty": true,
+      "noOverflow": true
+    },
+    {
+      "width": 768,
+      "count": 1,
+      "hiddenWhenEmpty": true,
+      "noOverflow": true,
+      "text": "1",
+      "anchoredToIcon": true,
+      "centeredText": true,
+      "insideButton": true,
+      "noLabelOverlap": true,
+      "roundedPill": "999px",
+      "button": {
+        "x": 695.28125,
+        "y": 19.5,
+        "right": 737.28125,
+        "bottom": 61.5,
+        "width": 42,
+        "height": 42
+      },
+      "badge": {
+        "x": 714.78125,
+        "y": 23,
+        "right": 734.78125,
+        "bottom": 43,
+        "width": 20,
+        "height": 20
+      },
+      "icon": {
+        "x": 705.78125,
+        "y": 30,
+        "right": 726.78125,
+        "bottom": 51,
+        "width": 21,
+        "height": 21
+      },
+      "label": {
+        "x": 0,
+        "y": 0,
+        "right": 0,
+        "bottom": 0,
+        "width": 0,
+        "height": 0
+      }
+    },
+    {
+      "width": 768,
+      "count": 12,
+      "hiddenWhenEmpty": true,
+      "noOverflow": true,
+      "text": "12",
+      "anchoredToIcon": true,
+      "centeredText": true,
+      "insideButton": true,
+      "noLabelOverlap": true,
+      "roundedPill": "999px",
+      "button": {
+        "x": 695.28125,
+        "y": 19.5,
+        "right": 737.28125,
+        "bottom": 61.5,
+        "width": 42,
+        "height": 42
+      },
+      "badge": {
+        "x": 708.78125,
+        "y": 23,
+        "right": 734.78125,
+        "bottom": 43,
+        "width": 26,
+        "height": 20
+      },
+      "icon": {
+        "x": 705.78125,
+        "y": 30,
+        "right": 726.78125,
+        "bottom": 51,
+        "width": 21,
+        "height": 21
+      },
+      "label": {
+        "x": 0,
+        "y": 0,
+        "right": 0,
+        "bottom": 0,
+        "width": 0,
+        "height": 0
+      }
+    },
+    {
+      "width": 768,
+      "count": 600,
+      "hiddenWhenEmpty": true,
+      "noOverflow": true,
+      "text": "600",
+      "anchoredToIcon": true,
+      "centeredText": true,
+      "insideButton": true,
+      "noLabelOverlap": true,
+      "roundedPill": "999px",
+      "button": {
+        "x": 695.28125,
+        "y": 19.5,
+        "right": 737.28125,
+        "bottom": 61.5,
+        "width": 42,
+        "height": 42
+      },
+      "badge": {
+        "x": 701.78125,
+        "y": 23,
+        "right": 734.78125,
+        "bottom": 43,
+        "width": 33,
+        "height": 20
+      },
+      "icon": {
+        "x": 705.78125,
+        "y": 30,
+        "right": 726.78125,
+        "bottom": 51,
+        "width": 21,
+        "height": 21
+      },
+      "label": {
+        "x": 0,
+        "y": 0,
+        "right": 0,
+        "bottom": 0,
+        "width": 0,
+        "height": 0
+      }
+    },
+    {
+      "width": 390,
+      "count": 0,
+      "hiddenWhenEmpty": true,
+      "noOverflow": true
+    },
+    {
+      "width": 390,
+      "count": 1,
+      "hiddenWhenEmpty": true,
+      "noOverflow": true,
+      "text": "1",
+      "anchoredToIcon": true,
+      "centeredText": true,
+      "insideButton": true,
+      "noLabelOverlap": true,
+      "roundedPill": "999px",
+      "button": {
+        "x": 330.40625,
+        "y": 15.5,
+        "right": 374.40625,
+        "bottom": 59.5,
+        "width": 44,
+        "height": 44
+      },
+      "badge": {
+        "x": 350.90625,
+        "y": 20,
+        "right": 370.90625,
+        "bottom": 40,
+        "width": 20,
+        "height": 20
+      },
+      "icon": {
+        "x": 342.40625,
+        "y": 27.5,
+        "right": 362.40625,
+        "bottom": 47.5,
+        "width": 20,
+        "height": 20
+      },
+      "label": {
+        "x": 0,
+        "y": 0,
+        "right": 0,
+        "bottom": 0,
+        "width": 0,
+        "height": 0
+      }
+    },
+    {
+      "width": 390,
+      "count": 12,
+      "hiddenWhenEmpty": true,
+      "noOverflow": true,
+      "text": "12",
+      "anchoredToIcon": true,
+      "centeredText": true,
+      "insideButton": true,
+      "noLabelOverlap": true,
+      "roundedPill": "999px",
+      "button": {
+        "x": 330.40625,
+        "y": 15.5,
+        "right": 374.40625,
+        "bottom": 59.5,
+        "width": 44,
+        "height": 44
+      },
+      "badge": {
+        "x": 344.90625,
+        "y": 20,
+        "right": 370.90625,
+        "bottom": 40,
+        "width": 26,
+        "height": 20
+      },
+      "icon": {
+        "x": 342.40625,
+        "y": 27.5,
+        "right": 362.40625,
+        "bottom": 47.5,
+        "width": 20,
+        "height": 20
+      },
+      "label": {
+        "x": 0,
+        "y": 0,
+        "right": 0,
+        "bottom": 0,
+        "width": 0,
+        "height": 0
+      }
+    },
+    {
+      "width": 390,
+      "count": 600,
+      "hiddenWhenEmpty": true,
+      "noOverflow": true,
+      "text": "600",
+      "anchoredToIcon": true,
+      "centeredText": true,
+      "insideButton": true,
+      "noLabelOverlap": true,
+      "roundedPill": "999px",
+      "button": {
+        "x": 330.40625,
+        "y": 15.5,
+        "right": 374.40625,
+        "bottom": 59.5,
+        "width": 44,
+        "height": 44
+      },
+      "badge": {
+        "x": 337.90625,
+        "y": 20,
+        "right": 370.90625,
+        "bottom": 40,
+        "width": 33,
+        "height": 20
+      },
+      "icon": {
+        "x": 342.40625,
+        "y": 27.5,
+        "right": 362.40625,
+        "bottom": 47.5,
+        "width": 20,
+        "height": 20
+      },
+      "label": {
+        "x": 0,
+        "y": 0,
+        "right": 0,
+        "bottom": 0,
+        "width": 0,
+        "height": 0
+      }
+    },
+    {
+      "width": 360,
+      "count": 0,
+      "hiddenWhenEmpty": true,
+      "noOverflow": true
+    },
+    {
+      "width": 360,
+      "count": 1,
+      "hiddenWhenEmpty": true,
+      "noOverflow": true,
+      "text": "1",
+      "anchoredToIcon": true,
+      "centeredText": true,
+      "insideButton": true,
+      "noLabelOverlap": true,
+      "roundedPill": "999px",
+      "button": {
+        "x": 301.609375,
+        "y": 15.5,
+        "right": 345.609375,
+        "bottom": 59.5,
+        "width": 44,
+        "height": 44
+      },
+      "badge": {
+        "x": 322.109375,
+        "y": 20,
+        "right": 342.109375,
+        "bottom": 40,
+        "width": 20,
+        "height": 20
+      },
+      "icon": {
+        "x": 313.609375,
+        "y": 27.5,
+        "right": 333.609375,
+        "bottom": 47.5,
+        "width": 20,
+        "height": 20
+      },
+      "label": {
+        "x": 0,
+        "y": 0,
+        "right": 0,
+        "bottom": 0,
+        "width": 0,
+        "height": 0
+      }
+    },
+    {
+      "width": 360,
+      "count": 12,
+      "hiddenWhenEmpty": true,
+      "noOverflow": true,
+      "text": "12",
+      "anchoredToIcon": true,
+      "centeredText": true,
+      "insideButton": true,
+      "noLabelOverlap": true,
+      "roundedPill": "999px",
+      "button": {
+        "x": 301.609375,
+        "y": 15.5,
+        "right": 345.609375,
+        "bottom": 59.5,
+        "width": 44,
+        "height": 44
+      },
+      "badge": {
+        "x": 316.109375,
+        "y": 20,
+        "right": 342.109375,
+        "bottom": 40,
+        "width": 26,
+        "height": 20
+      },
+      "icon": {
+        "x": 313.609375,
+        "y": 27.5,
+        "right": 333.609375,
+        "bottom": 47.5,
+        "width": 20,
+        "height": 20
+      },
+      "label": {
+        "x": 0,
+        "y": 0,
+        "right": 0,
+        "bottom": 0,
+        "width": 0,
+        "height": 0
+      }
+    },
+    {
+      "width": 360,
+      "count": 600,
+      "hiddenWhenEmpty": true,
+      "noOverflow": true,
+      "text": "600",
+      "anchoredToIcon": true,
+      "centeredText": true,
+      "insideButton": true,
+      "noLabelOverlap": true,
+      "roundedPill": "999px",
+      "button": {
+        "x": 301.609375,
+        "y": 15.5,
+        "right": 345.609375,
+        "bottom": 59.5,
+        "width": 44,
+        "height": 44
+      },
+      "badge": {
+        "x": 309.109375,
+        "y": 20,
+        "right": 342.109375,
+        "bottom": 40,
+        "width": 33,
+        "height": 20
+      },
+      "icon": {
+        "x": 313.609375,
+        "y": 27.5,
+        "right": 333.609375,
+        "bottom": 47.5,
+        "width": 20,
+        "height": 20
+      },
+      "label": {
+        "x": 0,
+        "y": 0,
+        "right": 0,
+        "bottom": 0,
+        "width": 0,
+        "height": 0
+      }
+    }
+  ],
+  "javascriptErrors": [],
+  "apiRequests": 0,
+  "note": "Synthetic cart quantities exist only inside isolated temporary browser contexts. No products, accounts or orders are written to the server."
+}

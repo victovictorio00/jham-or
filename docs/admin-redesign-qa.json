@@ -1,0 +1,299 @@
+{
+  "at": "2026-11-21T23:51:50.264Z",
+  "base": "http://localhost:3012",
+  "views": [
+    {
+      "path": "/admin",
+      "width": 360,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "path": "/admin/productos",
+      "width": 360,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "path": "/admin/productos?edit=new",
+      "width": 360,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "path": "/admin/media",
+      "width": 360,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "path": "/admin/configuracion",
+      "width": 360,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "path": "/admin/pedidos",
+      "width": 360,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "path": "/admin/clientes",
+      "width": 360,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "path": "/admin/categorias",
+      "width": 360,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "path": "/admin/paginas",
+      "width": 360,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "path": "/admin/cupones",
+      "width": 360,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "path": "/admin/historial",
+      "width": 360,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "path": "/admin/equipo",
+      "width": 360,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "path": "/admin",
+      "width": 390,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "path": "/admin/productos",
+      "width": 390,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "path": "/admin/productos?edit=new",
+      "width": 390,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "path": "/admin/media",
+      "width": 390,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "path": "/admin/configuracion",
+      "width": 390,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "path": "/admin/pedidos",
+      "width": 390,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "path": "/admin/clientes",
+      "width": 390,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "path": "/admin/categorias",
+      "width": 390,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "path": "/admin/paginas",
+      "width": 390,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "path": "/admin/cupones",
+      "width": 390,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "path": "/admin/historial",
+      "width": 390,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "path": "/admin/equipo",
+      "width": 390,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "path": "/admin",
+      "width": 768,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "path": "/admin/productos",
+      "width": 768,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "path": "/admin/productos?edit=new",
+      "width": 768,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "path": "/admin/media",
+      "width": 768,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "path": "/admin/configuracion",
+      "width": 768,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "path": "/admin/pedidos",
+      "width": 768,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "path": "/admin/clientes",
+      "width": 768,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "path": "/admin/categorias",
+      "width": 768,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "path": "/admin/paginas",
+      "width": 768,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "path": "/admin/cupones",
+      "width": 768,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "path": "/admin/historial",
+      "width": 768,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "path": "/admin/equipo",
+      "width": 768,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "path": "/admin",
+      "width": 1440,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "path": "/admin/productos",
+      "width": 1440,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "path": "/admin/productos?edit=new",
+      "width": 1440,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "path": "/admin/media",
+      "width": 1440,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "path": "/admin/configuracion",
+      "width": 1440,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "path": "/admin/pedidos",
+      "width": 1440,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "path": "/admin/clientes",
+      "width": 1440,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "path": "/admin/categorias",
+      "width": 1440,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "path": "/admin/paginas",
+      "width": 1440,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "path": "/admin/cupones",
+      "width": 1440,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "path": "/admin/historial",
+      "width": 1440,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "path": "/admin/equipo",
+      "width": 1440,
+      "status": 200,
+      "overflow": false
+    }
+  ],
+  "compactNavigation": true,
+  "mobileNavigation": true,
+  "lazyImageUsage": true,
+  "galleryControls": true,
+  "javascriptErrors": []
+}

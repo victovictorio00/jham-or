@@ -42,6 +42,7 @@ import { mediaOptions } from "@/lib/media-options";
 import { transaction } from "@/lib/transaction";
 import {
   deleteMedia,
+  mediaUsage,
   lockMediaReferences,
   validateMediaReferences,
 } from "@/lib/media";
@@ -357,6 +358,16 @@ async function handler(req: Request, context: Context) {
           { items: await mediaOptions() },
           { headers: { "Cache-Control": "private, no-store" } },
         );
+      if (
+        resource === "media" &&
+        id &&
+        path.length === 4 &&
+        path[3] === "usage" &&
+        method === "GET"
+      )
+        return Response.json(await mediaUsage(z.uuid().parse(id)), {
+          headers: { "Cache-Control": "private, no-store" },
+        });
       if (resource === "media" && id && method === "DELETE")
         return Response.json(
           await deleteMedia(z.uuid().parse(id), actor.email),

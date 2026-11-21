@@ -173,7 +173,8 @@ export function ImageListEditor({
       </Select>
       <p className="small muted">
         {value.length} de {max} imágenes. El orden de las miniaturas será el
-        orden de presentación.
+        orden de presentación. Quitar una foto de aquí no borra el archivo de la
+        biblioteca; guarda los cambios para aplicar la selección.
       </p>
     </div>
   );

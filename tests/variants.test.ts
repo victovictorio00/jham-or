@@ -37,11 +37,13 @@ describe("independent variants and carousel settings", () => {
   it("derives the minimum price and total inventory from validated variants", () => {
     const p = productSchema.parse({
       ...base,
+      gallery: ["/images/sofa.webp"],
       variants: [variant("Beige", 10000, 1), variant("Gris", 15000, 3)],
     });
     expect(p.price).toBe(10000);
     expect(p.stock).toBe(4);
     expect(p.image).toBe("/images/chair.webp");
+    expect(p.gallery).toEqual([]);
     expect(p.madeToOrder).toBe(false);
     expect(p.salePrice).toBeNull();
   });

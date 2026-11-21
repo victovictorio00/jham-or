@@ -50,10 +50,12 @@ export function AdminShell({
   name,
   children,
   initialCollapsed = false,
+  fontClassName = "",
 }: {
   name: string;
   children: React.ReactNode;
   initialCollapsed?: boolean;
+  fontClassName?: string;
 }) {
   const path = usePathname();
   const router = useRouter();
@@ -83,7 +85,9 @@ export function AdminShell({
     document.cookie = `jhamor_admin_sidebar=${next ? "compact" : "expanded"}; Path=/admin; Max-Age=31536000; SameSite=Lax${location.protocol === "https:" ? "; Secure" : ""}`;
   };
   return (
-    <div className={`admin-shell${collapsed ? " is-collapsed" : ""}`}>
+    <div
+      className={`admin-shell ${fontClassName}${collapsed ? " is-collapsed" : ""}`}
+    >
       {open && (
         <button
           className="admin-menu-overlay"
@@ -197,16 +201,48 @@ export function AdminShell({
         </div>
       </aside>
       <div className="admin-body">
-        <div className="admin-mobile-toolbar">
+        <div className="admin-mobile-toolbar admin-workbar">
           <button
-            className="icon-button"
             aria-label="Abrir menú"
+            className="icon-button admin-menu-trigger"
             aria-expanded={open}
             aria-controls="admin-navigation"
             onClick={() => setOpen(!open)}
           >
             <Menu />
           </button>
+          <div className="admin-breadcrumb">
+            <span>Administración</span>
+            <span aria-hidden="true">/</span>
+            <strong>
+              {nav.find(
+                ([slug]) => path === `/admin${slug ? "/" + slug : ""}`,
+              )?.[1] || "Panel"}
+            </strong>
+          </div>
+          <div className="admin-workbar-actions">
+            <Link
+              prefetch={false}
+              href="/"
+              target="_blank"
+              className="admin-store-link"
+            >
+              <ExternalLink size={16} />
+              <span>Ver tienda</span>
+            </Link>
+            <span
+              className="admin-user-avatar"
+              title={name}
+              aria-label={`Sesión de ${name}`}
+            >
+              {name
+                .split(" ")
+                .filter(Boolean)
+                .slice(0, 2)
+                .map((word) => word[0])
+                .join("")}
+            </span>
+          </div>
         </div>
         <main className="admin-content">{children}</main>
       </div>
@@ -635,6 +671,29 @@ export function Editor({
       }}
     >
       <RequiredNote />
+      {section === "productos" && (
+        <nav className="editor-jumps" aria-label="Secciones del mueble">
+          <a href="#field-name">Información</a>
+          <a
+            href={
+              Array.isArray(values.variants) && values.variants.length
+                ? "#field-variants"
+                : "#field-image"
+            }
+          >
+            Fotografías y variantes
+          </a>
+          <a
+            href={
+              Array.isArray(values.variants) && values.variants.length
+                ? "#field-variants"
+                : "#field-price"
+            }
+          >
+            Precio e inventario
+          </a>
+        </nav>
+      )}
       {c.fields.some((field) =>
         ["image", "images", "carousel", "variants"].includes(field.type || ""),
       ) && (
@@ -682,7 +741,12 @@ export function Editor({
             f.key === "categoryId"
               ? categories.map((c) => ({ value: c.id, label: c.name }))
               : f.options;
-          const FieldLabel = ["variants", "carousel"].includes(f.type || "")
+          const FieldLabel = [
+            "variants",
+            "carousel",
+            "images",
+            "image",
+          ].includes(f.type || "")
             ? "div"
             : "label";
           const stored = values[f.key];
@@ -708,6 +772,7 @@ export function Editor({
           return (
             <div
               key={f.key}
+              id={`field-${f.key}`}
               data-field={f.key}
               className={
                 [
@@ -791,6 +856,17 @@ export function Editor({
                   ) : f.type === "image" ? (
                     <div className="image-picker">
                       {Boolean(value) && (
+                        <button
+                          type="button"
+                          className="text-button image-clear"
+                          aria-label={`Quitar imagen de ${label.toLowerCase()}`}
+                          onClick={() => set(f.key, "")}
+                        >
+                          <Trash2 size={15} />
+                          Quitar selección
+                        </button>
+                      )}
+                      {Boolean(value) && (
                         <Image
                           src={
                             imageChoices.find((image) => image.url === value)
@@ -843,56 +919,32 @@ export function Editor({
                         ))}
                       </Select>
                     </div>
-                  ) : f.type === "lines" || f.type === "images" ? (
-                    <>
-                      <textarea
-                        rows={4}
-                        {...accessibility}
-                        value={
-                          Array.isArray(value)
-                            ? value.join("\n")
-                            : String(value ?? "")
-                        }
-                        onChange={(e) => set(f.key, e.target.value)}
-                      />
-                      {f.type === "images" && (
-                        <Select
-                          aria-label="Añadir foto a la galería"
-                          value=""
-                          onChange={(e) => {
-                            if (e.target.value) {
-                              const current = Array.isArray(stored)
-                                ? stored
-                                : String(stored || "")
-                                    .split("\n")
-                                    .filter(Boolean);
-                              set(
-                                f.key,
-                                [
-                                  ...new Set([...current, e.target.value]),
-                                ].slice(0, 10),
-                              );
-                            }
-                          }}
-                        >
-                          <option value="">
-                            Añadir imagen de la biblioteca…
-                          </option>
-                          {imageChoices.map((i) => (
-                            <option
-                              value={i.url}
-                              key={i.url}
-                              data-thumbnail={
-                                i.thumbnailUrl ||
-                                `/_next/image?url=${encodeURIComponent(i.url)}&w=64&q=75`
-                              }
-                            >
-                              {i.name}
-                            </option>
-                          ))}
-                        </Select>
-                      )}
-                    </>
+                  ) : f.type === "images" ? (
+                    <ImageListEditor
+                      label={label}
+                      name={f.key}
+                      value={
+                        Array.isArray(stored)
+                          ? (stored as string[])
+                          : String(stored || "")
+                              .split("\n")
+                              .filter(Boolean)
+                      }
+                      choices={imageChoices}
+                      max={10}
+                      onChange={(images) => set(f.key, images)}
+                    />
+                  ) : f.type === "lines" ? (
+                    <textarea
+                      rows={4}
+                      {...accessibility}
+                      value={
+                        Array.isArray(value)
+                          ? value.join("\n")
+                          : String(value ?? "")
+                      }
+                      onChange={(event) => set(f.key, event.target.value)}
+                    />
                   ) : (
                     <input
                       {...accessibility}
@@ -1060,6 +1112,44 @@ export function MediaCard({
   };
 }) {
   const [message, setMessage] = useState("");
+  const [usage, setUsage] = useState<{
+    canDelete: boolean;
+    references: {
+      kind: string;
+      id: string;
+      title: string;
+      blocking: boolean;
+    }[];
+  } | null>(null);
+  const [usageOpen, setUsageOpen] = useState(false);
+  const [usageBusy, setUsageBusy] = useState(false);
+  const [usageError, setUsageError] = useState("");
+  const loadUsage = async () => {
+    setUsageBusy(true);
+    setUsageOpen(true);
+    setUsageError("");
+    try {
+      setUsage(await request(`/api/admin/media/${item.id}/usage`, "GET"));
+    } catch (error) {
+      setUsageError((error as Error).message);
+    } finally {
+      setUsageBusy(false);
+    }
+  };
+  const usageLink = (reference: { kind: string; id: string }) => {
+    const sections: Record<string, string> = {
+      products: "productos",
+      categories: "categorias",
+      pages: "paginas",
+    };
+    return sections[reference.kind]
+      ? `/admin/${sections[reference.kind]}?edit=${reference.id}`
+      : reference.kind === "settings"
+        ? "/admin/configuracion"
+        : reference.kind === "orders"
+          ? "/admin/pedidos"
+          : undefined;
+  };
   const [busy, setBusy] = useState(false);
   const [removed, setRemoved] = useState(false);
   const router = useRouter();
@@ -1130,6 +1220,21 @@ export function MediaCard({
           </button>
           <button
             type="button"
+            className="text-button media-usage-toggle"
+            aria-expanded={usageOpen}
+            disabled={usageBusy}
+            onClick={() =>
+              usageOpen
+                ? setUsageOpen(false)
+                : usage
+                  ? setUsageOpen(true)
+                  : void loadUsage()
+            }
+          >
+            {usageBusy ? "Consultando…" : "Dónde se usa"}
+          </button>
+          <button
+            type="button"
             className="text-button media-delete"
             disabled={busy}
             aria-label={`Eliminar imagen ${item.name}`}
@@ -1157,6 +1262,8 @@ export function MediaCard({
                 }
               } catch (error) {
                 setMessage((error as Error).message);
+                if (error instanceof RequestError && error.status === 409)
+                  await loadUsage();
               } finally {
                 setBusy(false);
               }
@@ -1166,6 +1273,71 @@ export function MediaCard({
             Eliminar
           </button>
         </div>
+        {usageOpen && (
+          <section
+            className="media-usage-panel"
+            aria-label={`Uso de ${item.name}`}
+          >
+            <div className="media-usage-heading">
+              <strong>Referencias de esta foto</strong>
+              <button
+                type="button"
+                className="icon-button"
+                aria-label="Cerrar referencias"
+                onClick={() => setUsageOpen(false)}
+              >
+                <X size={16} />
+              </button>
+            </div>
+            {usageError && <p role="alert">{usageError}</p>}
+            {usage && (
+              <>
+                <p>
+                  {usage.canDelete
+                    ? "Puedes eliminar este archivo. No está en uso en la tienda ni en pedidos."
+                    : "Quita o reemplaza la foto en estas secciones antes de eliminar el archivo."}
+                </p>
+                <ul>
+                  {usage.references.map((reference, index) => (
+                    <li key={reference.kind + reference.id + index}>
+                      {reference.blocking && usageLink(reference) ? (
+                        <Link
+                          prefetch={false}
+                          href={usageLink(reference)!}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          {reference.title}
+                          <ExternalLink size={13} />
+                        </Link>
+                      ) : (
+                        <span>{reference.title}</span>
+                      )}
+                      {!reference.blocking && (
+                        <small>
+                          Referencia antigua no visible; se limpia al eliminar.
+                        </small>
+                      )}
+                      {reference.kind === "orders" && (
+                        <small>
+                          La imagen de los pedidos anteriores debe conservarse.
+                        </small>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
+            <button
+              type="button"
+              className="text-button"
+              disabled={usageBusy}
+              onClick={() => void loadUsage()}
+            >
+              Volver a comprobar
+            </button>
+          </section>
+        )}
         {message && (
           <p role="status" className="small">
             {message}

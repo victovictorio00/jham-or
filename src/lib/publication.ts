@@ -123,6 +123,7 @@ export async function exportPublication(
         snapshot.categories = categories;
         snapshot.products = products.map((p) => ({
           ...p,
+          gallery: p.usesVariants ? [] : p.gallery,
           createdAt: p.createdAt.toISOString(),
           updatedAt: p.updatedAt.toISOString(),
         }));

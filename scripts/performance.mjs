@@ -3,15 +3,6 @@ import { randomUUID } from "node:crypto";
 import { writeFile } from "node:fs/promises";
 const db = new PrismaClient();
 const base = process.env.PERF_BASE_URL || "http://localhost:3012";
-const paths = [
-  "/",
-  "/productos",
-  "/productos/sofa-olivo",
-  "/nosotros",
-  "/paginas/terminos",
-  "/productos?q=" + randomUUID(),
-  "/productos?categoria=sala&orden=price-asc",
-];
 async function count() {
   const rows =
     await db.$queryRaw`SELECT coalesce(sum(calls),0)::bigint AS calls FROM pg_stat_statements WHERE dbid=(SELECT oid FROM pg_database WHERE datname=current_database()) AND query ~ '(FROM|JOIN) "public"."(Product|ProductVariant|Category|Setting|Page|PublicationState)"'`;
@@ -28,6 +19,28 @@ async function visit(path) {
   };
 }
 try {
+  const sitemapResponse = await fetch(base + "/sitemap.xml");
+  if (!sitemapResponse.ok)
+    throw new Error("No se pudo consultar el mapa público de la tienda.");
+  const sitemap = await sitemapResponse.text();
+  const publishedPaths = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(
+    (match) => new URL(match[1].replaceAll("&amp;", "&"), base).pathname,
+  );
+  const detailPath =
+    publishedPaths.find((path) => /^\/productos\/[^/]+$/.test(path)) ||
+    "/productos?orden=price-asc";
+  const pagePath =
+    publishedPaths.find((path) => /^\/paginas\/[^/]+$/.test(path)) ||
+    "/contacto";
+  const paths = [
+    "/",
+    "/productos",
+    detailPath,
+    "/nosotros",
+    pagePath,
+    "/productos?q=" + randomUUID(),
+    "/productos?categoria=sala&orden=price-asc",
+  ];
   const results = [];
   for (const path of paths) {
     const before = await count();
@@ -49,7 +62,7 @@ try {
     at: new Date().toISOString(),
     base,
     notes:
-      "Complete HTML requests from this server, including the first request of each measured URL and a never-seen search. Routes were preloaded by server startup, not by this verifier. Public SQL includes Product, ProductVariant, Category, Setting, Page and PublicationState. Private operations and SELECT 1 health checks are excluded.",
+      "Complete HTML requests from this server, including the first request of each measured URL and a never-seen search. Routes were preloaded by server startup, not by this verifier. Public SQL includes Product, ProductVariant, Category, Setting, Page and PublicationState. Private operations and SELECT 1 health checks are excluded. Product and information-page samples are selected from the current public sitemap, with catalog/contact fallbacks when none exist; no demo slug is assumed.",
     results,
   };
   await writeFile(

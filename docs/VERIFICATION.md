@@ -1,3 +1,26 @@
+# Panel renovado, fotografías y contador de bolsa — 22 de noviembre de 2026
+
+Publicados el diseño del panel y las mejoras de imágenes. Las galerías generales se editan con miniaturas y controles de quitar/reordenar; los campos de imagen individual tienen «Quitar selección». La biblioteca ofrece «Dónde se usa», enlaces a los editores y una consulta nueva solo cuando se solicita. Una galería general oculta al activar variantes ya no bloquea por sí sola la eliminación de una fotografía. Las fotos activas y de pedidos siguen protegidas.
+
+El panel incorpora tipografía local, navegación y barra de sección, tarjetas de métricas, filtros y formularios más claros, biblioteca reorganizada y pedidos recientes en tarjetas en móvil. Mantiene el menú contraíble, los permisos, la subida por grupos y las cachés privadas. El contador de Mi bolsa queda anclado al icono, con cifras centradas y ancho adaptable.
+
+- TypeScript y compilación de producción aprobados; **17 pruebas unitarias** en cuatro archivos.
+- **19 pruebas de navegador aprobadas** sobre la imagen publicada: galerías, referencias antiguas, permisos, protección de archivos activos y pedidos históricos, asignación/borrado concurrentes, selección individual y validación de imagen obligatoria, administración, compras, stock, cancelación y publicación.
+- **48 vistas del panel en QA y otras 48 en producción**, doce rutas por cuatro anchuras, sin desbordamiento ni errores JavaScript. Comprobados menú compacto, navegación móvil, galerías y uso de imágenes bajo demanda.
+- **20 casos del contador de bolsa**, con cantidades 0, 1, 12 y 600 en cinco anchuras: texto centrado, anclaje correcto y ausencia de superposición con la etiqueta, errores JavaScript o llamadas API. Son datos locales en contextos temporales, no pedidos ni productos del servidor.
+- Seleccionar fotografías continúa con **0 peticiones API**; actualizar la biblioteca realiza **1**, conservando el borrador.
+- Siete pantallas privadas, cuatro visitas cada una: cada visita repetida hizo **una consulta de sesión/permisos**, reutilizando los datos de la sección. El listado no consulta referencias para todas las fotos.
+- **105 respuestas HTML públicas: 0 consultas SQL públicas adicionales**, incluyendo ProductVariant. La ficha y página de muestra de esta medición se eligen del sitemap actual, porque el mueble de demostración anterior ya fue retirado.
+- Copia previa completada: **20261121T232956Z**. Sin migraciones. Aplicación y PostgreSQL saludables. No se crean registros comerciales ni se borran imágenes reales en la comprobación de producción. Las eliminaciones y capturas privadas se prueban exclusivamente en QA.
+
+Imagen publicada y verificada: `sha256:74a2f95aed99f856b26607b63f1c2b066792a9475ebb859c4ac61790c80916e5`.
+
+Evidencias: [resumen](admin-images-release-verification.json), [QA del panel](admin-redesign-qa.json), [dominio real](admin-redesign-production.json), [rendimiento privado](admin-redesign-performance.json), [compatibilidad del panel](admin-production-verification.json), [contador](bag-counter-verification.json) y [SQL/HTTP](performance.json).
+
+Capturas de QA: [resumen de escritorio](admin-panel-desktop.png), [resumen móvil](admin-panel-mobile.png), [biblioteca y referencias](admin-library-redesign.png), [galería de producto](admin-product-gallery.png). El contador se muestra con datos exclusivamente locales en [escritorio](bag-counter-desktop.png) y [móvil](bag-counter-mobile.png).
+
+Detalles: [JF-41](historial/JF-41-alineacion-del-contador-de-mi-bolsa.md), [JF-42](historial/JF-42-galerias-visuales-y-eliminacion-de-referencias-antiguas.md), [JF-43](historial/JF-43-panel-administrativo-con-diseno-y-organizacion-renovados.md) y [guía administrativa](ADMIN.md). Los informes siguientes se conservan como antecedentes de sus respectivas entregas.
+
 # Diseño más cercano y hovers — 19 de noviembre de 2026
 
 Publicada una nueva presentación de la tienda: bienvenida con acceso al catálogo y ayuda, categorías fotográficas con información clara, tarjetas de producto con precio destacado y enlace visible, guía para elegir, búsqueda desde el encabezado y pie de página con mayor contraste. Se mantienen el carrusel de imágenes, sus gestos y temporizador, seis productos en portada y veinticuatro por página del catálogo.

@@ -56,6 +56,9 @@ Fecha de esta serie documental: **5 de noviembre de 2026**. Referencia del códi
 | JF-38 | [Retirada del contador del carrusel](JF-38-retirada-del-contador-del-carrusel.md) | Elimina la numeración de posición y total de fotografías. |
 | JF-39 | [Formato panorámico y animaciones al desplazarse](JF-39-formato-panoramico-y-animaciones-al-desplazarse.md) | Marco 16:7, guía y avisos de proporción, entradas de tarjetas y límites de catálogo. |
 | JF-40 | [Diseño más cercano y hovers de la tienda](JF-40-diseno-mas-cercano-y-hovers-de-la-tienda.md) | Portada, tarjetas, acciones, búsqueda, foco y adaptación táctil. |
+| JF-41 | [Alineación del contador de Mi bolsa](JF-41-alineacion-del-contador-de-mi-bolsa.md) | Insignia anclada al icono, cifras centradas y ancho adaptable. |
+| JF-42 | [Galerías visuales y referencias antiguas](JF-42-galerias-visuales-y-eliminacion-de-referencias-antiguas.md) | Quitar selecciones, localizar usos y eliminar galerías generales obsoletas sin romper fotos activas. |
+| JF-43 | [Diseño y organización del panel](JF-43-panel-administrativo-con-diseno-y-organizacion-renovados.md) | Navegación, métricas, biblioteca, formularios y adaptación móvil. |
 
 ## Rutas de lectura sugeridas
 
@@ -67,7 +70,7 @@ Fecha de esta serie documental: **5 de noviembre de 2026**. Referencia del códi
 
 ## Cómo continuar el historial
 
-El próximo número disponible es **JF-41**. Crea `JF-41-titulo-descriptivo.md`, explica el cambio con sus motivos y evidencias y añade su fila a este índice. No renumeres los documentos existentes para insertar un tema nuevo.
+El próximo número disponible es **JF-44**. Crea `JF-44-titulo-descriptivo.md`, explica el cambio con sus motivos y evidencias y añade su fila a este índice. No renumeres los documentos existentes para insertar un tema nuevo.
 
 Una evolución posterior se documenta con otro número y un enlace al antecedente. Los datos comerciales del panel mantienen su auditoría en la aplicación; no se ha instalado un generador automático de Markdown por cada producto editado.
 
