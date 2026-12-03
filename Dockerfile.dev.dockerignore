@@ -1,0 +1,12 @@
+node_modules
+.next
+.git
+.env
+.env.*
+.secrets
+uploads
+test-results
+playwright-report
+*.log
+ACCESO_ADMIN.txt
+var/

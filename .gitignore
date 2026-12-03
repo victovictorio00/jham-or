@@ -3,6 +3,8 @@ node_modules/
 .env
 .env.*
 !.env.example
+!.env.dev.example
+.secrets/
 uploads/*
 !uploads/.gitkeep
 playwright-report/
