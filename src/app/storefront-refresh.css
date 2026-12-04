@@ -237,16 +237,36 @@
 .storefront .nav-quick-product > span {
   font-size: 13px;
 }
+/* Shared, home-only palette: linen, walnut and the existing forest green. */
+.storefront :is(.home-carousel, .home-welcome, .value-strip) {
+  --home-forest: #284b3d;
+  --home-linen: #f3efe6;
+  --home-border: #ded8cb;
+  --home-walnut: #805638;
+}
 .storefront .home-carousel {
-  margin: 20px 24px 0;
-  border-radius: 22px;
-  background: #eee9e0;
+  display: flex;
+  flex-direction: column;
+  aspect-ratio: auto;
+  width: 90%;
+  max-width: 1340px;
+  margin: 24px auto 0;
+  border: 1px solid var(--home-border);
+  border-radius: 20px;
+  background: var(--home-linen);
+}
+.storefront .carousel-viewport {
+  position: relative;
+  order: -1;
+  aspect-ratio: 16 / 7;
+  overflow: hidden;
 }
 .storefront .carousel-arrow {
   width: 48px;
   height: 48px;
-  border: 1px solid #ffffffb0;
-  background: #fffdf7f2;
+  border: 1px solid var(--home-border);
+  background: #fcfaf6;
+  color: var(--home-forest);
   box-shadow: 0 4px 20px #263d3518;
   transition:
     background 0.2s,
@@ -257,23 +277,65 @@
   box-shadow: 0 5px 25px #263d3540;
 }
 .storefront .carousel-controls {
-  padding: 7px 12px;
-  bottom: 20px;
-  background: #213a2fe0;
+  position: static;
+  transform: none;
+  padding: 10px 20px;
+  border-top: 1px solid var(--home-border);
+  border-radius: 0;
+  background: var(--home-linen);
+  color: var(--home-forest);
+  gap: 16px;
+  flex-wrap: wrap;
+  backdrop-filter: none;
+  cursor: default;
+}
+.storefront .carousel-playback {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   gap: 8px;
+  min-height: 44px;
+  min-width: 112px;
+  padding: 9px 14px;
+  border: 1px solid var(--home-forest);
+  border-radius: 8px;
+  background: var(--home-forest);
+  color: #fcfaf6;
+  font-size: 13px;
+  font-weight: 600;
+}
+.storefront .carousel-playback:hover:not(:disabled) {
+  background: #1c382b;
+}
+.storefront .carousel-playback:disabled {
+  opacity: 1;
+  color: #5e665d;
+  background: #e5e3d9;
+  border-color: #b6bcae;
+}
+.storefront .carousel-status {
+  margin-right: auto;
+  font-size: 12px;
+  color: #586356;
+}
+.storefront .home-carousel button:focus-visible {
+  outline: 3px solid var(--home-walnut);
+  outline-offset: 2px;
 }
 .storefront .carousel-dots button {
-  width: 30px;
-  height: 28px;
+  width: 32px;
+  height: 44px;
 }
 .storefront .carousel-dots button:after {
-  height: 5px;
-  width: 5px;
+  height: 6px;
+  width: 6px;
+  background: #75806f;
   transition:
     width 0.3s,
     background 0.3s;
 }
 .storefront .carousel-dots button[aria-current="true"]:after {
+  background: var(--home-forest);
   width: 20px;
   border-radius: 5px;
 }
@@ -286,12 +348,13 @@
   display: grid;
   grid-template-columns: 1.15fr 1fr;
   gap: 65px;
-  padding-top: 43px;
-  padding-bottom: 46px;
+  padding-top: 48px;
+  padding-bottom: 42px;
   align-items: center;
 }
 .storefront .home-welcome .eyebrow {
-  margin-bottom: 14px;
+  margin-bottom: 16px;
+  color: var(--home-walnut);
 }
 .storefront .home-welcome h1 {
   max-width: 700px;
@@ -299,6 +362,7 @@
 }
 .storefront .home-welcome h1 em {
   display: block;
+  color: var(--home-walnut);
 }
 .storefront .welcome-actions > p {
   color: var(--muted);
@@ -314,8 +378,8 @@
 }
 .storefront .welcome-help {
   font-size: 14px;
-  color: #53674c;
-  border-bottom: 1px solid #c4ceb9;
+  color: var(--home-forest);
+  border-bottom: 1px solid var(--home-border);
   padding: 7px 0;
   transition:
     color 0.2s,
@@ -331,9 +395,9 @@
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 22px;
-  background: #f0f3eb;
-  border: 1px solid #e0e6d9;
-  border-radius: 18px;
+  background: var(--home-linen);
+  border: 1px solid var(--home-border);
+  border-radius: 16px;
 }
 .storefront .value-strip > div {
   display: flex;
@@ -343,13 +407,13 @@
 .storefront .service-icon {
   width: 43px;
   height: 43px;
-  border: 1px solid #d6dfcc;
+  border: 1px solid var(--home-border);
   border-radius: 50%;
-  background: #fbfcf8;
+  background: #fcfaf6;
   display: grid;
   place-items: center;
   flex-shrink: 0;
-  color: #506b46;
+  color: var(--home-forest);
 }
 .storefront .service-icon svg {
   color: inherit;
@@ -1072,7 +1136,7 @@
     font-size: 12px;
   }
   .storefront .home-carousel {
-    margin: 14px 14px 0;
+    margin: 18px auto 0;
     border-radius: 16px;
   }
   .storefront .home-welcome {
@@ -1200,20 +1264,31 @@
     top: 76px;
   }
   .storefront .home-carousel {
-    margin: 10px 10px 0;
+    margin: 12px auto 0;
     border-radius: 13px;
   }
   .storefront .carousel-arrow {
-    width: 34px;
-    height: 34px;
+    width: 44px;
+    height: 44px;
   }
   .storefront .carousel-controls {
-    bottom: 11px;
-    padding: 3px 7px;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 4px 10px;
+    padding: 10px 12px 6px;
+  }
+  .storefront .carousel-status {
+    justify-self: end;
+    text-align: right;
+    margin-right: 0;
+  }
+  .storefront .carousel-dots {
+    grid-column: 1 / -1;
+    justify-content: center;
   }
   .storefront .carousel-dots button {
-    width: 22px;
-    height: 24px;
+    width: 28px;
+    height: 36px;
   }
   .storefront .section {
     padding: 42px 5%;

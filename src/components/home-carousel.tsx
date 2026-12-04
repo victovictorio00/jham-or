@@ -1,13 +1,14 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 export function HomeCarousel({ images }: { images: string[] }) {
   const slides = [...new Set(images.filter(Boolean))].slice(0, 8);
   const [ready, setReady] = useState(false);
   const [index, setIndex] = useState(0),
     [dragging, setDragging] = useState(false),
     [focused, setFocused] = useState(false),
+    [paused, setPaused] = useState(false),
     [reduced, setReduced] = useState(true),
     [visible, setVisible] = useState(true);
   const pointer = useRef<{ id: number; x: number; y: number } | null>(null);
@@ -22,6 +23,7 @@ export function HomeCarousel({ images }: { images: string[] }) {
     preference();
     media.addEventListener("change", preference);
     const visibility = () => setVisible(!document.hidden);
+    visibility();
     document.addEventListener("visibilitychange", visibility);
     return () => {
       media.removeEventListener("change", preference);
@@ -30,6 +32,7 @@ export function HomeCarousel({ images }: { images: string[] }) {
   }, []);
   useEffect(() => {
     if (
+      paused ||
       dragging ||
       focused ||
       reduced ||
@@ -43,7 +46,16 @@ export function HomeCarousel({ images }: { images: string[] }) {
       6000,
     );
     return () => clearTimeout(timer);
-  }, [index, dragging, focused, reduced, visible, ready, slides.length]);
+  }, [
+    index,
+    paused,
+    dragging,
+    focused,
+    reduced,
+    visible,
+    ready,
+    slides.length,
+  ]);
   const go = (next: number) => setIndex((next + slides.length) % slides.length);
   if (!slides.length) return null;
   return (
@@ -51,9 +63,7 @@ export function HomeCarousel({ images }: { images: string[] }) {
       className={`home-carousel${dragging ? " is-dragging" : ""}`}
       aria-label="Carrusel de portada"
       aria-roledescription="carrusel"
-      onFocusCapture={(event) =>
-        setFocused((event.target as HTMLElement).matches(":focus-visible"))
-      }
+      onFocusCapture={() => setFocused(true)}
       onBlurCapture={(event) => {
         if (!event.currentTarget.contains(event.relatedTarget as Node))
           setFocused(false);
@@ -106,68 +116,98 @@ export function HomeCarousel({ images }: { images: string[] }) {
         }
       }}
     >
-      {slides.map((src, i) => (
-        <div
-          className={`carousel-slide${index === i ? " is-active" : ""}`}
-          key={src}
-          aria-hidden={index !== i}
-          aria-label={`Imagen ${i + 1} de ${slides.length}`}
-          role="group"
-          aria-roledescription="diapositiva"
-          data-image={src}
-        >
-          {(i === 0 ||
-            i === index ||
-            (ready && i === (index + 1) % slides.length)) && (
-            <Image
-              draggable={false}
-              onLoad={() => setReady(true)}
-              src={src}
-              alt={`Colección Jham-or, ambiente ${i + 1}`}
-              fill
-              sizes="100vw"
-              priority={i === 0}
-              loading={i === 0 ? undefined : "eager"}
-            />
-          )}
-        </div>
-      ))}
       {slides.length > 1 && (
-        <>
+        <div className="carousel-controls">
           <button
             type="button"
-            className="carousel-arrow previous"
-            aria-label="Imagen anterior"
-            onClick={() => go(index - 1)}
+            className="carousel-playback"
+            aria-label={
+              paused || reduced ? "Reanudar carrusel" : "Pausar carrusel"
+            }
+            disabled={reduced}
+            onClick={() => setPaused((current) => !current)}
           >
-            <ChevronLeft size={24} />
+            {paused || reduced ? (
+              <Play size={16} aria-hidden="true" />
+            ) : (
+              <Pause size={16} aria-hidden="true" />
+            )}
+            <span>{paused || reduced ? "Reanudar" : "Pausar"}</span>
           </button>
-          <button
-            type="button"
-            className="carousel-arrow next"
-            aria-label="Imagen siguiente"
-            onClick={() => go(index + 1)}
-          >
-            <ChevronRight size={24} />
-          </button>
-          <div className="carousel-controls">
-            <div
-              className="carousel-dots"
-              aria-label="Elegir imagen de portada"
-            >
-              {slides.map((src, i) => (
-                <button
-                  type="button"
-                  key={src}
-                  aria-label={`Mostrar imagen ${i + 1}`}
-                  aria-current={index === i ? "true" : undefined}
-                  onClick={() => go(i)}
-                />
-              ))}
-            </div>
+          <span className="carousel-status" role="status">
+            {reduced
+              ? "Movimiento reducido"
+              : paused
+                ? "Pausado"
+                : focused
+                  ? "Pausado por foco"
+                  : dragging
+                    ? "Pausado al arrastrar"
+                    : !visible
+                      ? "Pausado en segundo plano"
+                      : "Automático"}
+          </span>
+          <div className="carousel-dots" aria-label="Elegir imagen de portada">
+            {slides.map((src, i) => (
+              <button
+                type="button"
+                key={src}
+                aria-label={`Mostrar imagen ${i + 1}`}
+                aria-current={index === i ? "true" : undefined}
+                onClick={() => go(i)}
+              />
+            ))}
           </div>
-        </>
+        </div>
       )}
+      <div className="carousel-viewport">
+        {slides.map((src, i) => (
+          <div
+            className={`carousel-slide${index === i ? " is-active" : ""}`}
+            key={src}
+            aria-hidden={index !== i}
+            aria-label={`Imagen ${i + 1} de ${slides.length}`}
+            role="group"
+            aria-roledescription="diapositiva"
+            data-image={src}
+          >
+            {(i === 0 ||
+              i === index ||
+              (ready && i === (index + 1) % slides.length)) && (
+              <Image
+                draggable={false}
+                onLoad={() => setReady(true)}
+                src={src}
+                alt={`Colección Jham-or, ambiente ${i + 1}`}
+                fill
+                sizes="100vw"
+                priority={i === 0}
+                loading={i === 0 ? undefined : "eager"}
+              />
+            )}
+          </div>
+        ))}
+        {slides.length > 1 && (
+          <>
+            <button
+              type="button"
+              className="carousel-arrow previous"
+              aria-label="Imagen anterior"
+              onClick={() => go(index - 1)}
+            >
+              <ChevronLeft size={24} />
+            </button>
+            <button
+              type="button"
+              className="carousel-arrow next"
+              aria-label="Imagen siguiente"
+              onClick={() => go(index + 1)}
+            >
+              <ChevronRight size={24} />
+            </button>
+          </>
+        )}
+      </div>
     </section>
   );
 }

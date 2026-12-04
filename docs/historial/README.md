@@ -60,6 +60,7 @@ Fecha de esta serie documental: **5 de noviembre de 2026**. Referencia del códi
 | JF-42 | [Galerías visuales y referencias antiguas](JF-42-galerias-visuales-y-eliminacion-de-referencias-antiguas.md) | Quitar selecciones, localizar usos y eliminar galerías generales obsoletas sin romper fotos activas. |
 | JF-43 | [Diseño y organización del panel](JF-43-panel-administrativo-con-diseno-y-organizacion-renovados.md) | Navegación, métricas, biblioteca, formularios y adaptación móvil. |
 | JF-44 | [Preparación de entorno dev aislado](JF-44-preparacion-entorno-dev-aislado.md) | Compose independiente, secretos y URL dev pendiente de publicación. |
+| JF-45 | [Pausa accesible y paleta de portada](JF-45-pausa-accesible-y-paleta-de-portada.md) | Pausa persistente, estados visibles, controles adaptables y validación local sintética. |
 
 ## Rutas de lectura sugeridas
 
@@ -71,7 +72,7 @@ Fecha de esta serie documental: **5 de noviembre de 2026**. Referencia del códi
 
 ## Cómo continuar el historial
 
-El próximo número disponible es **JF-45**. Crea `JF-45-titulo-descriptivo.md`, explica el cambio con sus motivos y evidencias y añade su fila a este índice. No renumeres los documentos existentes para insertar un tema nuevo.
+El próximo número disponible es **JF-46**. Crea `JF-46-titulo-descriptivo.md`, explica el cambio con sus motivos y evidencias y añade su fila a este índice. No renumeres los documentos existentes para insertar un tema nuevo.
 
 Una evolución posterior se documenta con otro número y un enlace al antecedente. Los datos comerciales del panel mantienen su auditoría en la aplicación; no se ha instalado un generador automático de Markdown por cada producto editado.
 
