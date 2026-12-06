@@ -255,79 +255,50 @@
   border-radius: 20px;
   background: var(--home-linen);
 }
-.storefront .carousel-viewport {
-  position: relative;
-  order: -1;
-}
 .storefront .carousel-frame {
   position: relative;
   aspect-ratio: 16 / 7;
   overflow: hidden;
 }
-.storefront .carousel-arrow {
-  width: 48px;
-  height: 48px;
-  border: 1px solid var(--home-border);
-  background: #fcfaf6;
-  color: var(--home-forest);
-  box-shadow: 0 4px 20px #263d3518;
-  transition:
-    background 0.2s,
-    box-shadow 0.2s;
-}
-.storefront .carousel-arrow:hover {
-  background: white;
-  box-shadow: 0 5px 25px #263d3540;
-}
 .storefront .carousel-controls {
-  position: static;
-  transform: none;
-  padding: 10px 20px;
-  border-top: 1px solid var(--home-border);
-  border-radius: 0;
-  background: var(--home-linen);
-  color: var(--home-forest);
-  gap: 16px;
-  flex-wrap: wrap;
-  backdrop-filter: none;
-  cursor: default;
-}
-.storefront .carousel-playback {
-  display: inline-flex;
+  display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  min-height: 44px;
-  min-width: 112px;
-  padding: 9px 14px;
-  border: 1px solid var(--home-forest);
-  border-radius: 8px;
-  background: var(--home-forest);
-  color: #fcfaf6;
-  font-size: 13px;
-  font-weight: 600;
+  gap: 6px;
+  padding-block: 6px;
+  color: var(--home-forest);
+  cursor: default;
 }
-.storefront .carousel-playback:hover:not(:disabled) {
-  background: #1c382b;
+.storefront :is(.carousel-arrow, .carousel-playback) {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+}
+.storefront .carousel-playback {
+  border: 1px solid var(--home-forest);
+}
+.storefront :is(.carousel-arrow, .carousel-playback):hover:not(:disabled) {
+  background: #284b3d12;
 }
 .storefront .carousel-playback:disabled {
   opacity: 1;
   color: #5e665d;
-  background: #e5e3d9;
   border-color: #b6bcae;
-}
-.storefront .carousel-status {
-  margin-right: auto;
-  font-size: 12px;
-  color: #586356;
 }
 .storefront .home-carousel button:focus-visible {
   outline: 3px solid var(--home-walnut);
   outline-offset: 2px;
 }
 .storefront .carousel-dots button {
-  width: 32px;
-  height: 44px;
+  width: 28px;
+  height: 36px;
 }
 .storefront .carousel-dots button:after {
   height: 6px;
@@ -339,7 +310,7 @@
 }
 .storefront .carousel-dots button[aria-current="true"]:after {
   background: var(--home-forest);
-  width: 20px;
+  width: 16px;
   border-radius: 5px;
 }
 .storefront .section {
@@ -1278,34 +1249,18 @@
   .storefront .carousel-slide[data-image="/images/dining.webp"] img {
     object-fit: cover;
   }
-  .storefront .carousel-viewport:has(.carousel-arrow) {
-    padding-bottom: 56px;
-  }
-  .storefront .carousel-arrow {
-    top: auto;
-    bottom: 6px;
-    transform: none;
-    width: 44px;
-    height: 44px;
-  }
+  /* Leave room for all eight indicators and three controls at 320px. */
   .storefront .carousel-controls {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    gap: 4px 10px;
-    padding: 10px 12px 6px;
+    gap: 0;
   }
-  .storefront .carousel-status {
-    justify-self: end;
-    text-align: right;
-    margin-right: 0;
+  .storefront :is(.carousel-arrow, .carousel-playback) {
+    width: 28px;
   }
   .storefront .carousel-dots {
-    grid-column: 1 / -1;
-    justify-content: center;
+    gap: 0;
   }
   .storefront .carousel-dots button {
-    width: 28px;
-    height: 36px;
+    width: 24px;
   }
   .storefront .section {
     padding: 42px 5%;

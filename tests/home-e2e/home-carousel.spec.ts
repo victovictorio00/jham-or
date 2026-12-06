@@ -42,7 +42,9 @@ for (const width of [1440, 390, 320]) {
     await page.clock.pauseAt(new Date(Date.now() + 1000));
     await page.getByRole("button", { name: "Pausar carrusel" }).focus();
     await page.keyboard.press("Space");
-    await expect(page.locator(".carousel-status")).toHaveText("Pausado");
+    await expect(
+      page.getByRole("button", { name: "Reanudar carrusel" }),
+    ).toBeFocused();
     await page.getByRole("button", { name: "Imagen siguiente" }).click();
     await expect(page.locator(".carousel-slide.is-active")).toHaveAttribute(
       "data-image",
@@ -57,8 +59,13 @@ for (const width of [1440, 390, 320]) {
       "/images/dining.webp",
     );
     await page.getByRole("button", { name: "Reanudar carrusel" }).click();
-    await expect(page.locator(".carousel-status")).toHaveText(
-      "Pausado por foco",
+    await expect(
+      page.getByRole("button", { name: "Pausar carrusel" }),
+    ).toBeFocused();
+    await page.clock.runFor(12000);
+    await expect(page.locator(".carousel-slide.is-active")).toHaveAttribute(
+      "data-image",
+      "/images/dining.webp",
     );
     await page
       .getByRole("link", { name: "Explorar muebles", exact: true })
@@ -117,7 +124,7 @@ for (const width of [1440, 390, 320]) {
         getComputedStyle(dot, "::after").backgroundColor,
       );
       const background = luminance(
-        getComputedStyle(document.querySelector(".carousel-controls")!)
+        getComputedStyle(document.querySelector(".home-carousel")!)
           .backgroundColor,
       );
       const toolbar = document
@@ -196,6 +203,52 @@ for (const width of [1440, 390, 320]) {
   });
 }
 
+for (const width of [1440, 390, 320]) {
+  test(`icon controls fit a single light row below the photo at ${width}px`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/");
+    const carousel = page.getByRole("region", { name: "Carrusel de portada" });
+    const playback = carousel.getByRole("button", { name: "Pausar carrusel" });
+    await expect(playback).toBeEnabled();
+    const layout = await carousel.evaluate((element) => {
+      const photo = element
+        .querySelector(".carousel-frame")!
+        .getBoundingClientRect();
+      const row = element.querySelector(".carousel-controls")!;
+      const buttons = [...element.querySelectorAll("button")].map((button) =>
+        button.getBoundingClientRect(),
+      );
+      return {
+        photoBottom: photo.bottom,
+        photoWidth: photo.width,
+        playbackWidth: buttons[0].width,
+        topButton: Math.min(...buttons.map((button) => button.top)),
+        buttonSpan:
+          Math.max(...buttons.map((button) => button.bottom)) -
+          Math.min(...buttons.map((button) => button.top)),
+        rowHeight: row.getBoundingClientRect().height,
+        rowBackground: getComputedStyle(row).backgroundColor,
+        rowBorder: getComputedStyle(row).borderTopWidth,
+      };
+    });
+    expect.soft(layout.playbackWidth).toBeLessThanOrEqual(40);
+    expect.soft(layout.topButton).toBeGreaterThanOrEqual(layout.photoBottom);
+    expect.soft(layout.buttonSpan).toBeLessThanOrEqual(44);
+    expect.soft(layout.rowHeight).toBeLessThanOrEqual(56);
+    expect.soft(layout.rowBackground).toBe("rgba(0, 0, 0, 0)");
+    expect.soft(layout.rowBorder).toBe("0px");
+    if (width <= 390)
+      expect.soft(layout.photoWidth).toBeGreaterThan(width * 0.88);
+    await carousel.getByRole("button", { name: "Imagen anterior" }).focus();
+    await page.keyboard.press("Shift+Tab");
+    await expect(playback).toBeFocused();
+    await expect(playback).toHaveCSS("outline-style", "solid");
+    await expect(playback).toHaveCSS("outline-width", "3px");
+  });
+}
+
 test("mobile shows the whole lead photo at full width without arrow overlap", async ({
   page,
 }) => {
@@ -234,9 +287,6 @@ test("reduced motion is respected on load and on preference changes", async ({
   await expect(
     page.getByRole("button", { name: "Reanudar carrusel" }),
   ).toBeDisabled();
-  await expect(page.locator(".carousel-status")).toHaveText(
-    "Movimiento reducido",
-  );
   await page.clock.pauseAt(new Date(Date.now() + 1000));
   await page.clock.runFor(18000);
   await expect(page.locator(".carousel-slide.is-active")).toHaveAttribute(

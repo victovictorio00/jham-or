@@ -1448,45 +1448,6 @@
   object-fit: contain;
   object-position: center;
 }
-.carousel-arrow {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  z-index: 3;
-  display: grid;
-  place-items: center;
-  width: 46px;
-  height: 46px;
-  border: 1px solid #fff8;
-  border-radius: 50%;
-  background: #f8f5efe8;
-  color: #302923;
-  backdrop-filter: blur(6px);
-}
-.carousel-arrow:hover {
-  background: #fff;
-}
-.carousel-arrow.previous {
-  left: 3%;
-}
-.carousel-arrow.next {
-  right: 3%;
-}
-.carousel-controls {
-  position: absolute;
-  z-index: 3;
-  bottom: 25px;
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  padding: 10px 15px;
-  background: #302923bc;
-  color: #fff;
-  border-radius: 30px;
-  backdrop-filter: blur(8px);
-}
 .carousel-dots {
   display: flex;
   gap: 3px;
@@ -1979,10 +1940,6 @@
   .nav-quick-product > span {
     font-size: 9px;
   }
-  .carousel-arrow {
-    width: 38px;
-    height: 38px;
-  }
   .account-page {
     padding: 30px 6% 65px;
   }
@@ -2016,17 +1973,6 @@
 @media (max-width: 600px) {
   .storefront .spaces-section h1 {
     font-size: 42px;
-  }
-  .carousel-controls {
-    bottom: 18px;
-    gap: 13px;
-    padding: 7px 12px;
-  }
-  .carousel-arrow.previous {
-    left: 4%;
-  }
-  .carousel-arrow.next {
-    right: 4%;
   }
   .nav-preview-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));

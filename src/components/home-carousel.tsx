@@ -116,6 +116,34 @@ export function HomeCarousel({ images }: { images: string[] }) {
         }
       }}
     >
+      <div className="carousel-frame">
+        {slides.map((src, i) => (
+          <div
+            className={`carousel-slide${index === i ? " is-active" : ""}`}
+            key={src}
+            aria-hidden={index !== i}
+            aria-label={`Imagen ${i + 1} de ${slides.length}`}
+            role="group"
+            aria-roledescription="diapositiva"
+            data-image={src}
+          >
+            {(i === 0 ||
+              i === index ||
+              (ready && i === (index + 1) % slides.length)) && (
+              <Image
+                draggable={false}
+                onLoad={() => setReady(true)}
+                src={src}
+                alt={`Colección Jham-or, ambiente ${i + 1}`}
+                fill
+                sizes="100vw"
+                priority={i === 0}
+                loading={i === 0 ? undefined : "eager"}
+              />
+            )}
+          </div>
+        ))}
+      </div>
       {slides.length > 1 && (
         <div className="carousel-controls">
           <button
@@ -132,22 +160,20 @@ export function HomeCarousel({ images }: { images: string[] }) {
             ) : (
               <Pause size={16} aria-hidden="true" />
             )}
-            <span>{paused || reduced ? "Reanudar" : "Pausar"}</span>
           </button>
-          <span className="carousel-status" role="status">
-            {reduced
-              ? "Movimiento reducido"
-              : paused
-                ? "Pausado"
-                : focused
-                  ? "Pausado por foco"
-                  : dragging
-                    ? "Pausado al arrastrar"
-                    : !visible
-                      ? "Pausado en segundo plano"
-                      : "Automático"}
-          </span>
-          <div className="carousel-dots" aria-label="Elegir imagen de portada">
+          <button
+            type="button"
+            className="carousel-arrow previous"
+            aria-label="Imagen anterior"
+            onClick={() => go(index - 1)}
+          >
+            <ChevronLeft size={20} aria-hidden="true" />
+          </button>
+          <div
+            className="carousel-dots"
+            role="group"
+            aria-label="Elegir imagen de portada"
+          >
             {slides.map((src, i) => (
               <button
                 type="button"
@@ -158,58 +184,16 @@ export function HomeCarousel({ images }: { images: string[] }) {
               />
             ))}
           </div>
+          <button
+            type="button"
+            className="carousel-arrow next"
+            aria-label="Imagen siguiente"
+            onClick={() => go(index + 1)}
+          >
+            <ChevronRight size={20} aria-hidden="true" />
+          </button>
         </div>
       )}
-      <div className="carousel-viewport">
-        <div className="carousel-frame">
-          {slides.map((src, i) => (
-            <div
-              className={`carousel-slide${index === i ? " is-active" : ""}`}
-              key={src}
-              aria-hidden={index !== i}
-              aria-label={`Imagen ${i + 1} de ${slides.length}`}
-              role="group"
-              aria-roledescription="diapositiva"
-              data-image={src}
-            >
-              {(i === 0 ||
-                i === index ||
-                (ready && i === (index + 1) % slides.length)) && (
-                <Image
-                  draggable={false}
-                  onLoad={() => setReady(true)}
-                  src={src}
-                  alt={`Colección Jham-or, ambiente ${i + 1}`}
-                  fill
-                  sizes="100vw"
-                  priority={i === 0}
-                  loading={i === 0 ? undefined : "eager"}
-                />
-              )}
-            </div>
-          ))}
-        </div>
-        {slides.length > 1 && (
-          <>
-            <button
-              type="button"
-              className="carousel-arrow previous"
-              aria-label="Imagen anterior"
-              onClick={() => go(index - 1)}
-            >
-              <ChevronLeft size={24} />
-            </button>
-            <button
-              type="button"
-              className="carousel-arrow next"
-              aria-label="Imagen siguiente"
-              onClick={() => go(index + 1)}
-            >
-              <ChevronRight size={24} />
-            </button>
-          </>
-        )}
-      </div>
     </section>
   );
 }

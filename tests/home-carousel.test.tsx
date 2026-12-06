@@ -57,6 +57,16 @@ function active(number: number) {
   ).toBeTruthy();
 }
 
+test("the carousel has no visible text or decorative playback status", () => {
+  mount();
+  const carousel = screen.getByRole("region", { name: "Carrusel de portada" });
+  for (const name of ["Pausar carrusel", "Reanudar carrusel"]) {
+    expect(carousel.textContent?.trim()).toBe("");
+    expect(screen.queryByRole("status")).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name }));
+  }
+});
+
 test("explicit pause survives manual navigation and blur; resume starts a fresh six seconds", () => {
   mount();
   advance(5999);
@@ -64,7 +74,6 @@ test("explicit pause survives manual navigation and blur; resume starts a fresh 
   advance(1);
   active(2);
   fireEvent.click(screen.getByRole("button", { name: "Pausar carrusel" }));
-  expect(screen.getByRole("status").textContent).toBe("Pausado");
   expect(
     screen.getByRole("button", { name: "Reanudar carrusel" }),
   ).toBeTruthy();
@@ -77,7 +86,6 @@ test("explicit pause survives manual navigation and blur; resume starts a fresh 
   advance(18000);
   active(3);
   fireEvent.click(screen.getByRole("button", { name: "Reanudar carrusel" }));
-  expect(screen.getByRole("status").textContent).toBe("Automático");
   advance(5999);
   active(3);
   advance(1);
@@ -90,7 +98,6 @@ test("any focus within the carousel suspends rotation until focus leaves", () =>
   // Pointer/programmatic focus must be safe too, not only :focus-visible.
   vi.spyOn(next, "matches").mockReturnValue(false);
   fireEvent.focus(next);
-  expect(screen.getByRole("status").textContent).toBe("Pausado por foco");
   advance(12000);
   active(1);
   fireEvent.blur(next, {
@@ -108,9 +115,6 @@ test("starts suspended when the document is already hidden", () => {
   mount();
   advance(12000);
   active(1);
-  expect(screen.getByRole("status").textContent).toBe(
-    "Pausado en segundo plano",
-  );
 });
 
 test("reduced motion disables autoplay, but keeps manual arrows, dots and keys", () => {
@@ -120,16 +124,18 @@ test("reduced motion disables autoplay, but keeps manual arrows, dots and keys",
     name: "Reanudar carrusel",
   }) as HTMLButtonElement;
   expect(resume.disabled).toBe(true);
-  expect(screen.getByRole("status").textContent).toBe("Movimiento reducido");
   advance(18000);
   active(1);
   fireEvent.click(screen.getByRole("button", { name: "Imagen anterior" }));
   active(3);
   fireEvent.click(screen.getByRole("button", { name: "Mostrar imagen 2" }));
   active(2);
-  fireEvent.keyDown(resume, { key: "ArrowRight" });
+  const keyboardControl = screen.getByRole("button", {
+    name: "Imagen siguiente",
+  });
+  fireEvent.keyDown(keyboardControl, { key: "ArrowRight" });
   active(3);
-  fireEvent.keyDown(resume, { key: "ArrowLeft" });
+  fireEvent.keyDown(keyboardControl, { key: "ArrowLeft" });
   active(2);
   advance(18000);
   active(2);
@@ -159,7 +165,9 @@ test("changing motion preferences cancels the timer without clearing explicit pa
   }
   advance(12000);
   active(2);
-  expect(screen.getByRole("status").textContent).toBe("Pausado");
+  expect(
+    screen.getByRole("button", { name: "Reanudar carrusel" }),
+  ).toBeTruthy();
 });
 
 test("visibility changes stop and restart a full interval", () => {
