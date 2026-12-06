@@ -62,6 +62,7 @@ Fecha de esta serie documental: **5 de noviembre de 2026**. Referencia del códi
 | JF-44 | [Preparación de entorno dev aislado](JF-44-preparacion-entorno-dev-aislado.md) | Compose independiente, secretos y URL dev pendiente de publicación. |
 | JF-45 | [Pausa accesible y paleta de portada](JF-45-pausa-accesible-y-paleta-de-portada.md) | Pausa persistente, estados visibles, controles adaptables y validación local sintética. |
 | JF-46 | [Foco al cerrar la navegación con Escape](JF-46-foco-al-cerrar-la-navegacion.md) | Retorno de foco al menú móvil o a la vista previa activa sin cambiar puntero ni enlaces. |
+| JF-47 | [Encuadre móvil y estados vacíos del catálogo](JF-47-encuadre-movil-y-catalogo-vacio.md) | Fotos más amplias, flechas fuera de la imagen y acciones distintas para catálogo vacío o filtros sin coincidencias. |
 
 ## Rutas de lectura sugeridas
 
@@ -73,7 +74,7 @@ Fecha de esta serie documental: **5 de noviembre de 2026**. Referencia del códi
 
 ## Cómo continuar el historial
 
-El próximo número disponible es **JF-47**. Crea `JF-47-titulo-descriptivo.md`, explica el cambio con sus motivos y evidencias y añade su fila a este índice. No renumeres los documentos existentes para insertar un tema nuevo.
+El próximo número disponible es **JF-48**. Crea `JF-48-titulo-descriptivo.md`, explica el cambio con sus motivos y evidencias y añade su fila a este índice. No renumeres los documentos existentes para insertar un tema nuevo.
 
 Una evolución posterior se documenta con otro número y un enlace al antecedente. Los datos comerciales del panel mantienen su auditoría en la aplicación; no se ha instalado un generador automático de Markdown por cada producto editado.
 

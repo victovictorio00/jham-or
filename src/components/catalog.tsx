@@ -31,7 +31,8 @@ export function CatalogView({
   page = 1,
 }: Props & { category?: string; q?: string; sort?: string; page?: number }) {
   const router = useRouter();
-  const query = q.toLocaleLowerCase("es-PE");
+  const query = q.trim().toLocaleLowerCase("es-PE");
+  const hasFilters = Boolean(category || query);
   let filtered = cards.filter(
     (p) =>
       (!category || p.category.slug === category) &&
@@ -88,7 +89,7 @@ export function CatalogView({
               "/productos?" +
                 new URLSearchParams({
                   categoria: category,
-                  q: String(data.get("q") || ""),
+                  q: String(data.get("q") || "").trim(),
                   orden: String(data.get("orden") || "featured"),
                 }),
             );
@@ -115,43 +116,66 @@ export function CatalogView({
           <button className="button small-button">Buscar</button>
         </form>
       </div>
-      <div className="catalog-results">
-        <p>
-          {filtered.length}{" "}
-          {filtered.length === 1
-            ? "pieza para descubrir"
-            : "piezas para descubrir"}
-        </p>
-        <span>Encuentra la que va contigo</span>
-      </div>
+      {filtered.length > 0 && (
+        <div className="catalog-results">
+          <p>
+            {filtered.length}{" "}
+            {filtered.length === 1
+              ? "pieza para descubrir"
+              : "piezas para descubrir"}
+          </p>
+          <span>Encuentra la que va contigo</span>
+        </div>
+      )}
       {products.length ? (
         <div className="product-grid">
           {products.slice(0, 24).map((p, i) => (
             <ProductCard key={p.id} product={p} priority={i < 3} />
           ))}
         </div>
+      ) : filtered.length > 0 ? (
+        <div className="empty">
+          <h2>No hay muebles en esta página</h2>
+          <Link href={href(1)} className="button">
+            Volver a la primera página
+          </Link>
+        </div>
+      ) : hasFilters ? (
+        <div className="empty">
+          <h2>No encontramos muebles con esos filtros</h2>
+          <p>
+            Prueba otra palabra o quita los filtros para volver al catálogo.
+          </p>
+          <Link href="/productos" className="button">
+            Quitar filtros
+          </Link>
+        </div>
       ) : (
         <div className="empty">
-          <h2>No encontramos esa pieza.</h2>
-          <p>Prueba con otro nombre o explora toda la colección.</p>
-          <Link href="/productos" className="button">
-            Ver todos los muebles
+          <h2>Aún no hay muebles publicados</h2>
+          <p>
+            Si tienes una pieza en mente, escríbenos y te ayudamos a elegir.
+          </p>
+          <Link href="/contacto" className="button">
+            Contactar con Jham-or
           </Link>
         </div>
       )}
-      <div className="pagination">
-        {page > 1 && (
-          <Link className="button outline" href={href(page - 1)}>
-            Anterior
-          </Link>
-        )}
-        <span>Página {page}</span>
-        {products.length > 24 && (
-          <Link className="button outline" href={href(page + 1)}>
-            Siguiente
-          </Link>
-        )}
-      </div>
+      {products.length > 0 && (
+        <div className="pagination">
+          {page > 1 && (
+            <Link className="button outline" href={href(page - 1)}>
+              Anterior
+            </Link>
+          )}
+          <span>Página {page}</span>
+          {products.length > 24 && (
+            <Link className="button outline" href={href(page + 1)}>
+              Siguiente
+            </Link>
+          )}
+        </div>
+      )}
     </section>
   );
 }

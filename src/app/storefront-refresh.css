@@ -258,6 +258,9 @@
 .storefront .carousel-viewport {
   position: relative;
   order: -1;
+}
+.storefront .carousel-frame {
+  position: relative;
   aspect-ratio: 16 / 7;
   overflow: hidden;
 }
@@ -1267,7 +1270,21 @@
     margin: 12px auto 0;
     border-radius: 13px;
   }
+  .storefront .carousel-frame {
+    aspect-ratio: 4 / 3;
+  }
+  /* The dining set is centered; crop only the surrounding room. Keep
+     other photos (including unreviewed uploads) uncropped. */
+  .storefront .carousel-slide[data-image="/images/dining.webp"] img {
+    object-fit: cover;
+  }
+  .storefront .carousel-viewport:has(.carousel-arrow) {
+    padding-bottom: 56px;
+  }
   .storefront .carousel-arrow {
+    top: auto;
+    bottom: 6px;
+    transform: none;
     width: 44px;
     height: 44px;
   }

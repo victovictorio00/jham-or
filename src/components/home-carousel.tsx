@@ -161,32 +161,34 @@ export function HomeCarousel({ images }: { images: string[] }) {
         </div>
       )}
       <div className="carousel-viewport">
-        {slides.map((src, i) => (
-          <div
-            className={`carousel-slide${index === i ? " is-active" : ""}`}
-            key={src}
-            aria-hidden={index !== i}
-            aria-label={`Imagen ${i + 1} de ${slides.length}`}
-            role="group"
-            aria-roledescription="diapositiva"
-            data-image={src}
-          >
-            {(i === 0 ||
-              i === index ||
-              (ready && i === (index + 1) % slides.length)) && (
-              <Image
-                draggable={false}
-                onLoad={() => setReady(true)}
-                src={src}
-                alt={`Colección Jham-or, ambiente ${i + 1}`}
-                fill
-                sizes="100vw"
-                priority={i === 0}
-                loading={i === 0 ? undefined : "eager"}
-              />
-            )}
-          </div>
-        ))}
+        <div className="carousel-frame">
+          {slides.map((src, i) => (
+            <div
+              className={`carousel-slide${index === i ? " is-active" : ""}`}
+              key={src}
+              aria-hidden={index !== i}
+              aria-label={`Imagen ${i + 1} de ${slides.length}`}
+              role="group"
+              aria-roledescription="diapositiva"
+              data-image={src}
+            >
+              {(i === 0 ||
+                i === index ||
+                (ready && i === (index + 1) % slides.length)) && (
+                <Image
+                  draggable={false}
+                  onLoad={() => setReady(true)}
+                  src={src}
+                  alt={`Colección Jham-or, ambiente ${i + 1}`}
+                  fill
+                  sizes="100vw"
+                  priority={i === 0}
+                  loading={i === 0 ? undefined : "eager"}
+                />
+              )}
+            </div>
+          ))}
+        </div>
         {slides.length > 1 && (
           <>
             <button

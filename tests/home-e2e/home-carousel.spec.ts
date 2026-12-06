@@ -124,7 +124,7 @@ for (const width of [1440, 390, 320]) {
         .querySelector(".carousel-controls")!
         .getBoundingClientRect();
       const photo = document
-        .querySelector(".carousel-viewport")!
+        .querySelector(".carousel-slide.is-active")!
         .getBoundingClientRect();
       return {
         dotContrast:
@@ -150,7 +150,7 @@ for (const width of [1440, 390, 320]) {
     expect(layout.dotContrast).toBeGreaterThanOrEqual(3);
     expect(layout.overflow).toBe(false);
     expect(layout.overlap).toBe(false);
-    expect(layout.ratio).toBeCloseTo(16 / 7, 1);
+    expect(layout.ratio).toBeCloseTo(width > 600 ? 16 / 7 : 4 / 3, 1);
     for (const control of layout.controls) {
       expect(control.width, control.name ?? "control").toBeGreaterThanOrEqual(
         24,
@@ -167,7 +167,7 @@ for (const width of [1440, 390, 320]) {
     await page.screenshot({ path: `var/home-carousel-${width}-viewport.png` });
     // Pointer drag remains available while explicitly paused; vertical scroll
     // gestures must not select a different slide.
-    const photo = await page.locator(".carousel-viewport").boundingBox();
+    const photo = await page.locator(".carousel-slide.is-active").boundingBox();
     if (!photo) throw new Error("Missing carousel viewport");
     const x = photo.x + photo.width * 0.6;
     const y = photo.y + photo.height * 0.5;
@@ -195,6 +195,35 @@ for (const width of [1440, 390, 320]) {
     expect(errors).toEqual([]);
   });
 }
+
+test("mobile shows the whole lead photo at full width without arrow overlap", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  const photo = page.locator(".carousel-slide.is-active img");
+  await expect
+    .poll(() => photo.evaluate((img: HTMLImageElement) => img.naturalWidth))
+    .toBeGreaterThan(0);
+  const frame = await photo.evaluate((img: HTMLImageElement) => {
+    const box = img.getBoundingClientRect();
+    return {
+      bottom: box.bottom,
+      visibleFraction: Math.min(
+        1,
+        (box.height * img.naturalWidth) / (box.width * img.naturalHeight),
+      ),
+      fit: getComputedStyle(img).objectFit,
+    };
+  });
+  expect(frame.fit).toBe("contain");
+  expect.soft(frame.visibleFraction).toBeGreaterThanOrEqual(0.98);
+  for (const name of ["Imagen anterior", "Imagen siguiente"]) {
+    const arrow = await page.getByRole("button", { name }).boundingBox();
+    expect.soft(arrow?.y).toBeGreaterThanOrEqual(frame.bottom);
+  }
+});
 
 test("reduced motion is respected on load and on preference changes", async ({
   page,
