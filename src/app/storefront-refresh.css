@@ -868,10 +868,16 @@
 }
 .storefront .detail-copy .eyebrow {
   font-size: 12px;
-}
-.storefront .detail-copy > p {
-  font-size: 16px;
   line-height: 1.85;
+}
+.storefront .detail-copy > .pre-line,
+.storefront .product-detail .purchase > p.small {
+  font-size: 16px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.storefront .detail-copy > .pre-line {
+  line-height: 1.8;
 }
 .storefront .detail-copy .detail-price {
   font-size: 27px;
@@ -927,7 +933,11 @@
   background: #f0f3e9;
 }
 .storefront .detail-benefits p {
-  font-size: 14px;
+  font-size: 15px;
+  line-height: 1.55;
+}
+.storefront .detail-benefits svg {
+  flex: none;
 }
 .storefront .auth-card,
 .storefront .summary,
@@ -1510,7 +1520,8 @@
   .storefront .detail-image {
     border-radius: 15px;
   }
-  .storefront .detail-copy > p {
+  .storefront .detail-copy > .pre-line,
+  .storefront .product-detail .purchase > p.small {
     font-size: 15px;
   }
   .storefront .detail-copy h1 {

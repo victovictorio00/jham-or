@@ -661,8 +661,9 @@
   font-size: clamp(44px, 4.8vw, 70px);
 }
 .storefront .detail-copy > p:not(.eyebrow) {
-  font-size: 12px;
   color: var(--muted);
+}
+.storefront .detail-copy > p:not(.eyebrow, .pre-line) {
   line-height: 1.95;
 }
 .storefront .detail-copy .detail-price {
@@ -1246,12 +1247,13 @@
   }
   .storefront .search-form {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 120px;
+    grid-template-columns: minmax(0, 1fr) auto;
     gap: 8px;
     width: 100%;
     max-width: none;
   }
-  .storefront .search-form input {
+  .storefront .search-form input[name="q"] {
+    grid-column: 1 / -1;
     max-width: none;
     width: 100%;
     min-width: 0;
@@ -1260,8 +1262,8 @@
     width: 100%;
     min-width: 0;
   }
-  .storefront .search-form button {
-    grid-column: 1/-1;
+  .storefront .search-form > .button {
+    grid-column: auto;
     min-height: 39px;
   }
   .storefront .search-form input[type="hidden"] {
@@ -1275,9 +1277,6 @@
   }
   .storefront .detail-copy h1 {
     font-size: 48px;
-  }
-  .storefront .detail-copy > p:not(.eyebrow) {
-    font-size: 11px;
   }
   .storefront .detail-copy .detail-price {
     font-size: 20px;
