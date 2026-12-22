@@ -25,6 +25,7 @@ export function StoreHeader({
   const [open, setOpen] = useState(false),
     [preview, setPreview] = useState<string | null>(null);
   const root = useRef<HTMLElement>(null);
+  const menuTrigger = useRef<HTMLButtonElement>(null);
   const triggers = useRef(new Map<string, HTMLButtonElement>());
   const path = usePathname();
   const close = () => {
@@ -41,7 +42,10 @@ export function StoreHeader({
     };
     const keys = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
-        if (preview !== null) triggers.current.get(preview)?.focus();
+        // After a resize the mobile menu can still be open in state, but hidden.
+        const menu = menuTrigger.current;
+        if (open && menu && getComputedStyle(menu).display !== "none") menu.focus();
+        else if (preview !== null) triggers.current.get(preview)?.focus();
         close();
       }
     };
@@ -51,7 +55,7 @@ export function StoreHeader({
       document.removeEventListener("pointerdown", outside);
       document.removeEventListener("keydown", keys);
     };
-  }, [preview]);
+  }, [open, preview]);
   const active = groups.find((group) => group.slug === preview);
   return (
     <header
@@ -60,6 +64,7 @@ export function StoreHeader({
       onMouseLeave={() => setPreview(null)}
     >
       <button
+        ref={menuTrigger}
         className="icon-button mobile-menu"
         aria-label={open ? "Cerrar menú" : "Abrir menú"}
         aria-expanded={open}

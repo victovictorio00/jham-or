@@ -1,0 +1,189 @@
+{
+  "version": "frontend-synthetic-v1",
+  "revisions": {},
+  "settings": {
+    "heroImages": [
+      "/images/hero.webp",
+      "/images/dining.webp",
+      "/images/room.webp",
+      "/images/bed.webp",
+      "/images/sofa.webp",
+      "/images/chair.webp",
+      "/images/table.webp",
+      "/images/shelf.webp"
+    ]
+  },
+  "categories": [
+    {
+      "id": "synthetic-sala",
+      "name": "Sala",
+      "slug": "sala",
+      "description": "Categoría sintética para revisión local.",
+      "image": "/images/hero.webp",
+      "position": 0
+    },
+    {
+      "id": "synthetic-comedor",
+      "name": "Comedor",
+      "slug": "comedor",
+      "description": "Categoría sintética para revisión local.",
+      "image": "/images/dining.webp",
+      "position": 1
+    },
+    {
+      "id": "synthetic-dormitorio",
+      "name": "Dormitorio",
+      "slug": "dormitorio",
+      "description": "Categoría sintética para revisión local.",
+      "image": "/images/bed.webp",
+      "position": 2
+    }
+  ],
+  "products": [
+    {
+      "id": "synthetic-product-0",
+      "name": "Sofá de muestra",
+      "slug": "pieza-de-muestra-0",
+      "sku": "SYNTH-0",
+      "price": 100000,
+      "salePrice": null,
+      "image": "/images/sofa.webp",
+      "material": "Madera · muestra local",
+      "dimensions": "100 × 80 × 70 cm",
+      "finishes": ["Natural"],
+      "stock": 5,
+      "madeToOrder": false,
+      "featured": true,
+      "leadDays": 7,
+      "category": {
+        "name": "Sala",
+        "slug": "sala"
+      },
+      "description": "Datos sintéticos. No disponible para venta.",
+      "gallery": [],
+      "createdAt": "2026-01-01T00:00:00.000Z",
+      "updatedAt": "2026-01-01T00:00:00.000Z"
+    },
+    {
+      "id": "synthetic-product-1",
+      "name": "Silla de muestra",
+      "slug": "pieza-de-muestra-1",
+      "sku": "SYNTH-1",
+      "price": 110000,
+      "salePrice": null,
+      "image": "/images/chair.webp",
+      "material": "Madera · muestra local",
+      "dimensions": "100 × 80 × 70 cm",
+      "finishes": ["Natural"],
+      "stock": 5,
+      "madeToOrder": false,
+      "featured": true,
+      "leadDays": 7,
+      "category": {
+        "name": "Comedor",
+        "slug": "comedor"
+      },
+      "description": "Datos sintéticos. No disponible para venta.",
+      "gallery": [],
+      "createdAt": "2026-01-01T00:00:00.000Z",
+      "updatedAt": "2026-01-01T00:00:00.000Z"
+    },
+    {
+      "id": "synthetic-product-2",
+      "name": "Mesa de muestra",
+      "slug": "pieza-de-muestra-2",
+      "sku": "SYNTH-2",
+      "price": 120000,
+      "salePrice": null,
+      "image": "/images/dining.webp",
+      "material": "Madera · muestra local",
+      "dimensions": "100 × 80 × 70 cm",
+      "finishes": ["Natural"],
+      "stock": 5,
+      "madeToOrder": false,
+      "featured": true,
+      "leadDays": 7,
+      "category": {
+        "name": "Dormitorio",
+        "slug": "dormitorio"
+      },
+      "description": "Datos sintéticos. No disponible para venta.",
+      "gallery": [],
+      "createdAt": "2026-01-01T00:00:00.000Z",
+      "updatedAt": "2026-01-01T00:00:00.000Z"
+    },
+    {
+      "id": "synthetic-product-3",
+      "name": "Cama de muestra",
+      "slug": "pieza-de-muestra-3",
+      "sku": "SYNTH-3",
+      "price": 130000,
+      "salePrice": null,
+      "image": "/images/bed.webp",
+      "material": "Madera · muestra local",
+      "dimensions": "100 × 80 × 70 cm",
+      "finishes": ["Natural"],
+      "stock": 5,
+      "madeToOrder": false,
+      "featured": true,
+      "leadDays": 7,
+      "category": {
+        "name": "Sala",
+        "slug": "sala"
+      },
+      "description": "Datos sintéticos. No disponible para venta.",
+      "gallery": [],
+      "createdAt": "2026-01-01T00:00:00.000Z",
+      "updatedAt": "2026-01-01T00:00:00.000Z"
+    },
+    {
+      "id": "synthetic-product-4",
+      "name": "Escritorio de muestra",
+      "slug": "pieza-de-muestra-4",
+      "sku": "SYNTH-4",
+      "price": 140000,
+      "salePrice": null,
+      "image": "/images/table.webp",
+      "material": "Madera · muestra local",
+      "dimensions": "100 × 80 × 70 cm",
+      "finishes": ["Natural"],
+      "stock": 5,
+      "madeToOrder": false,
+      "featured": true,
+      "leadDays": 7,
+      "category": {
+        "name": "Comedor",
+        "slug": "comedor"
+      },
+      "description": "Datos sintéticos. No disponible para venta.",
+      "gallery": [],
+      "createdAt": "2026-01-01T00:00:00.000Z",
+      "updatedAt": "2026-01-01T00:00:00.000Z"
+    },
+    {
+      "id": "synthetic-product-5",
+      "name": "Estantería de muestra",
+      "slug": "pieza-de-muestra-5",
+      "sku": "SYNTH-5",
+      "price": 150000,
+      "salePrice": null,
+      "image": "/images/shelf.webp",
+      "material": "Madera · muestra local",
+      "dimensions": "100 × 80 × 70 cm",
+      "finishes": ["Natural"],
+      "stock": 5,
+      "madeToOrder": false,
+      "featured": true,
+      "leadDays": 7,
+      "category": {
+        "name": "Dormitorio",
+        "slug": "dormitorio"
+      },
+      "description": "Datos sintéticos. No disponible para venta.",
+      "gallery": [],
+      "createdAt": "2026-01-01T00:00:00.000Z",
+      "updatedAt": "2026-01-01T00:00:00.000Z"
+    }
+  ],
+  "pages": []
+}

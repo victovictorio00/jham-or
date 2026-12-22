@@ -237,44 +237,80 @@
 .storefront .nav-quick-product > span {
   font-size: 13px;
 }
+/* Shared, home-only palette: linen, walnut and the existing forest green. */
+.storefront :is(.home-carousel, .home-welcome, .value-strip) {
+  --home-forest: #284b3d;
+  --home-linen: #f3efe6;
+  --home-border: #ded8cb;
+  --home-walnut: #805638;
+}
 .storefront .home-carousel {
-  margin: 20px 24px 0;
-  border-radius: 22px;
-  background: #eee9e0;
+  display: flex;
+  flex-direction: column;
+  aspect-ratio: auto;
+  width: 90%;
+  max-width: 1340px;
+  margin: 24px auto 0;
+  border: 1px solid var(--home-border);
+  border-radius: 20px;
+  background: var(--home-linen);
 }
-.storefront .carousel-arrow {
-  width: 48px;
-  height: 48px;
-  border: 1px solid #ffffffb0;
-  background: #fffdf7f2;
-  box-shadow: 0 4px 20px #263d3518;
-  transition:
-    background 0.2s,
-    box-shadow 0.2s;
-}
-.storefront .carousel-arrow:hover {
-  background: white;
-  box-shadow: 0 5px 25px #263d3540;
+.storefront .carousel-frame {
+  position: relative;
+  aspect-ratio: 16 / 7;
+  overflow: hidden;
 }
 .storefront .carousel-controls {
-  padding: 7px 12px;
-  bottom: 20px;
-  background: #213a2fe0;
-  gap: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding-block: 6px;
+  color: var(--home-forest);
+  cursor: default;
+}
+.storefront :is(.carousel-arrow, .carousel-playback) {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+}
+.storefront .carousel-playback {
+  border: 1px solid var(--home-forest);
+}
+.storefront :is(.carousel-arrow, .carousel-playback):hover:not(:disabled) {
+  background: #284b3d12;
+}
+.storefront .carousel-playback:disabled {
+  opacity: 1;
+  color: #5e665d;
+  border-color: #b6bcae;
+}
+.storefront .home-carousel button:focus-visible {
+  outline: 3px solid var(--home-walnut);
+  outline-offset: 2px;
 }
 .storefront .carousel-dots button {
-  width: 30px;
-  height: 28px;
+  width: 28px;
+  height: 36px;
 }
 .storefront .carousel-dots button:after {
-  height: 5px;
-  width: 5px;
+  height: 6px;
+  width: 6px;
+  background: #75806f;
   transition:
     width 0.3s,
     background 0.3s;
 }
 .storefront .carousel-dots button[aria-current="true"]:after {
-  width: 20px;
+  background: var(--home-forest);
+  width: 16px;
   border-radius: 5px;
 }
 .storefront .section {
@@ -286,12 +322,13 @@
   display: grid;
   grid-template-columns: 1.15fr 1fr;
   gap: 65px;
-  padding-top: 43px;
-  padding-bottom: 46px;
+  padding-top: 48px;
+  padding-bottom: 42px;
   align-items: center;
 }
 .storefront .home-welcome .eyebrow {
-  margin-bottom: 14px;
+  margin-bottom: 16px;
+  color: var(--home-walnut);
 }
 .storefront .home-welcome h1 {
   max-width: 700px;
@@ -299,6 +336,7 @@
 }
 .storefront .home-welcome h1 em {
   display: block;
+  color: var(--home-walnut);
 }
 .storefront .welcome-actions > p {
   color: var(--muted);
@@ -314,8 +352,8 @@
 }
 .storefront .welcome-help {
   font-size: 14px;
-  color: #53674c;
-  border-bottom: 1px solid #c4ceb9;
+  color: var(--home-forest);
+  border-bottom: 1px solid var(--home-border);
   padding: 7px 0;
   transition:
     color 0.2s,
@@ -331,9 +369,9 @@
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 22px;
-  background: #f0f3eb;
-  border: 1px solid #e0e6d9;
-  border-radius: 18px;
+  background: var(--home-linen);
+  border: 1px solid var(--home-border);
+  border-radius: 16px;
 }
 .storefront .value-strip > div {
   display: flex;
@@ -343,13 +381,13 @@
 .storefront .service-icon {
   width: 43px;
   height: 43px;
-  border: 1px solid #d6dfcc;
+  border: 1px solid var(--home-border);
   border-radius: 50%;
-  background: #fbfcf8;
+  background: #fcfaf6;
   display: grid;
   place-items: center;
   flex-shrink: 0;
-  color: #506b46;
+  color: var(--home-forest);
 }
 .storefront .service-icon svg {
   color: inherit;
@@ -830,10 +868,16 @@
 }
 .storefront .detail-copy .eyebrow {
   font-size: 12px;
-}
-.storefront .detail-copy > p {
-  font-size: 16px;
   line-height: 1.85;
+}
+.storefront .detail-copy > .pre-line,
+.storefront .product-detail .purchase > p.small {
+  font-size: 16px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.storefront .detail-copy > .pre-line {
+  line-height: 1.8;
 }
 .storefront .detail-copy .detail-price {
   font-size: 27px;
@@ -889,7 +933,11 @@
   background: #f0f3e9;
 }
 .storefront .detail-benefits p {
-  font-size: 14px;
+  font-size: 15px;
+  line-height: 1.55;
+}
+.storefront .detail-benefits svg {
+  flex: none;
 }
 .storefront .auth-card,
 .storefront .summary,
@@ -1072,7 +1120,7 @@
     font-size: 12px;
   }
   .storefront .home-carousel {
-    margin: 14px 14px 0;
+    margin: 18px auto 0;
     border-radius: 16px;
   }
   .storefront .home-welcome {
@@ -1200,20 +1248,29 @@
     top: 76px;
   }
   .storefront .home-carousel {
-    margin: 10px 10px 0;
+    margin: 12px auto 0;
     border-radius: 13px;
   }
-  .storefront .carousel-arrow {
-    width: 34px;
-    height: 34px;
+  .storefront .carousel-frame {
+    aspect-ratio: 4 / 3;
   }
+  /* The dining set is centered; crop only the surrounding room. Keep
+     other photos (including unreviewed uploads) uncropped. */
+  .storefront .carousel-slide[data-image="/images/dining.webp"] img {
+    object-fit: cover;
+  }
+  /* Leave room for all eight indicators and three controls at 320px. */
   .storefront .carousel-controls {
-    bottom: 11px;
-    padding: 3px 7px;
+    gap: 0;
+  }
+  .storefront :is(.carousel-arrow, .carousel-playback) {
+    width: 28px;
+  }
+  .storefront .carousel-dots {
+    gap: 0;
   }
   .storefront .carousel-dots button {
-    width: 22px;
-    height: 24px;
+    width: 24px;
   }
   .storefront .section {
     padding: 42px 5%;
@@ -1463,7 +1520,8 @@
   .storefront .detail-image {
     border-radius: 15px;
   }
-  .storefront .detail-copy > p {
+  .storefront .detail-copy > .pre-line,
+  .storefront .product-detail .purchase > p.small {
     font-size: 15px;
   }
   .storefront .detail-copy h1 {
